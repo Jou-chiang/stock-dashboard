@@ -1,6 +1,6 @@
 {
   "last_updated": "20261127",
-  "total_stocks": 146,
+  "total_stocks": 145,
   "data": {
     "2330": {
       "latest": {
@@ -5058,6 +5058,32 @@
           "over400_pct_chg": -0.16
         },
         {
+          "date": "20260731",
+          "over1000_people": 419,
+          "over1000_pct": 81.33,
+          "over1000_shares": 3644024289,
+          "over400_pct": 86.65,
+          "retail_people": 355109,
+          "retail_pct": 8.27,
+          "over1000_pct_chg": -0.22,
+          "over1000_people_chg": -7,
+          "retail_pct_chg": 0.26,
+          "over400_pct_chg": -0.27
+        },
+        {
+          "date": "20260807",
+          "over1000_people": 423,
+          "over1000_pct": 81.09,
+          "over1000_shares": 3634784001,
+          "over400_pct": 86.5,
+          "retail_people": 362820,
+          "retail_pct": 8.39,
+          "over1000_pct_chg": -0.24,
+          "over1000_people_chg": 4,
+          "retail_pct_chg": 0.12,
+          "over400_pct_chg": -0.15
+        },
+        {
           "date": "20260814",
           "over1000_people": 425,
           "over1000_pct": 81.09,
@@ -5065,10 +5091,10 @@
           "over400_pct": 86.49,
           "retail_people": 359085,
           "retail_pct": 8.28,
-          "over1000_pct_chg": -0.46,
-          "over1000_people_chg": -1,
-          "retail_pct_chg": 0.27,
-          "over400_pct_chg": -0.43
+          "over1000_pct_chg": 0.0,
+          "over1000_people_chg": 2,
+          "retail_pct_chg": -0.11,
+          "over400_pct_chg": -0.01
         },
         {
           "date": "20260821",
@@ -6188,6 +6214,32 @@
           "over400_pct_chg": -0.03
         },
         {
+          "date": "20260626",
+          "over1000_people": 101,
+          "over1000_pct": 63.05,
+          "over1000_shares": 468330363,
+          "over400_pct": 73.12,
+          "retail_people": 124302,
+          "retail_pct": 16.84,
+          "over1000_pct_chg": -0.96,
+          "over1000_people_chg": -2,
+          "retail_pct_chg": 0.91,
+          "over400_pct_chg": -0.8
+        },
+        {
+          "date": "20260703",
+          "over1000_people": 99,
+          "over1000_pct": 62.72,
+          "over1000_shares": 465859409,
+          "over400_pct": 72.39,
+          "retail_people": 128537,
+          "retail_pct": 17.54,
+          "over1000_pct_chg": -0.33,
+          "over1000_people_chg": -2,
+          "retail_pct_chg": 0.7,
+          "over400_pct_chg": -0.73
+        },
+        {
           "date": "20260709",
           "over1000_people": 99,
           "over1000_pct": 62.5,
@@ -6195,10 +6247,10 @@
           "over400_pct": 72.44,
           "retail_people": 128265,
           "retail_pct": 17.41,
-          "over1000_pct_chg": -1.51,
-          "over1000_people_chg": -4,
-          "retail_pct_chg": 1.48,
-          "over400_pct_chg": -1.48
+          "over1000_pct_chg": -0.22,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": -0.13,
+          "over400_pct_chg": 0.05
         },
         {
           "date": "20260717",
@@ -6777,32 +6829,6 @@
           "over400_pct_chg": 1.27
         },
         {
-          "date": "20261016",
-          "over1000_people": 310,
-          "over1000_pct": 74.24,
-          "over1000_shares": 4726450532,
-          "over400_pct": 76.9,
-          "retail_people": 294817,
-          "retail_pct": 16.24,
-          "over1000_pct_chg": 0.01,
-          "over1000_people_chg": -4,
-          "retail_pct_chg": 0.2,
-          "over400_pct_chg": 0.05
-        },
-        {
-          "date": "20261022",
-          "over1000_people": 306,
-          "over1000_pct": 73.58,
-          "over1000_shares": 4684484976,
-          "over400_pct": 76.27,
-          "retail_people": 303805,
-          "retail_pct": 16.83,
-          "over1000_pct_chg": -0.66,
-          "over1000_people_chg": -4,
-          "retail_pct_chg": 0.59,
-          "over400_pct_chg": -0.63
-        },
-        {
           "date": "20261030",
           "over1000_people": 310,
           "over1000_pct": 73.42,
@@ -6810,10 +6836,10 @@
           "over400_pct": 76.02,
           "retail_people": 305559,
           "retail_pct": 17.0,
-          "over1000_pct_chg": -0.16,
-          "over1000_people_chg": 4,
-          "retail_pct_chg": 0.17,
-          "over400_pct_chg": -0.25
+          "over1000_pct_chg": -0.81,
+          "over1000_people_chg": -4,
+          "retail_pct_chg": 0.96,
+          "over400_pct_chg": -0.83
         },
         {
           "date": "20261106",
@@ -7985,32 +8011,6 @@
           "over400_pct_chg": -0.01
         },
         {
-          "date": "20261008",
-          "over1000_people": 755,
-          "over1000_pct": 68.5,
-          "over1000_shares": 9850377428,
-          "over400_pct": 72.38,
-          "retail_people": 418220,
-          "retail_pct": 15.21,
-          "over1000_pct_chg": 0.02,
-          "over1000_people_chg": 1,
-          "retail_pct_chg": -0.01,
-          "over400_pct_chg": 0.02
-        },
-        {
-          "date": "20261016",
-          "over1000_people": 754,
-          "over1000_pct": 68.76,
-          "over1000_shares": 9887661737,
-          "over400_pct": 72.66,
-          "retail_people": 415344,
-          "retail_pct": 15.1,
-          "over1000_pct_chg": 0.26,
-          "over1000_people_chg": -1,
-          "retail_pct_chg": -0.11,
-          "over400_pct_chg": 0.28
-        },
-        {
           "date": "20261022",
           "over1000_people": 751,
           "over1000_pct": 68.79,
@@ -8018,10 +8018,10 @@
           "over400_pct": 72.7,
           "retail_people": 414747,
           "retail_pct": 15.03,
-          "over1000_pct_chg": 0.03,
+          "over1000_pct_chg": 0.31,
           "over1000_people_chg": -3,
-          "retail_pct_chg": -0.07,
-          "over400_pct_chg": 0.04
+          "retail_pct_chg": -0.19,
+          "over400_pct_chg": 0.34
         },
         {
           "date": "20261030",
@@ -9522,32 +9522,6 @@
           "over400_pct_chg": 0.55
         },
         {
-          "date": "20260821",
-          "over1000_people": 194,
-          "over1000_pct": 70.04,
-          "over1000_shares": 1516601877,
-          "over400_pct": 75.04,
-          "retail_people": 275179,
-          "retail_pct": 18.17,
-          "over1000_pct_chg": 2.59,
-          "over1000_people_chg": 11,
-          "retail_pct_chg": -2.13,
-          "over400_pct_chg": 2.53
-        },
-        {
-          "date": "20260828",
-          "over1000_people": 194,
-          "over1000_pct": 70.47,
-          "over1000_shares": 1525799259,
-          "over400_pct": 75.39,
-          "retail_people": 272142,
-          "retail_pct": 17.7,
-          "over1000_pct_chg": 0.43,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": -0.47,
-          "over400_pct_chg": 0.35
-        },
-        {
           "date": "20260904",
           "over1000_people": 200,
           "over1000_pct": 70.44,
@@ -9555,10 +9529,10 @@
           "over400_pct": 75.5,
           "retail_people": 270283,
           "retail_pct": 17.59,
-          "over1000_pct_chg": -0.03,
-          "over1000_people_chg": 6,
-          "retail_pct_chg": -0.11,
-          "over400_pct_chg": 0.11
+          "over1000_pct_chg": 2.99,
+          "over1000_people_chg": 17,
+          "retail_pct_chg": -2.71,
+          "over400_pct_chg": 2.99
         },
         {
           "date": "20260911",
@@ -11453,32 +11427,6 @@
           "over400_pct_chg": 0.27
         },
         {
-          "date": "20260626",
-          "over1000_people": 87,
-          "over1000_pct": 58.77,
-          "over1000_shares": 302976995,
-          "over400_pct": 74.46,
-          "retail_people": 86034,
-          "retail_pct": 10.25,
-          "over1000_pct_chg": -0.66,
-          "over1000_people_chg": 1,
-          "retail_pct_chg": 0.86,
-          "over400_pct_chg": -0.78
-        },
-        {
-          "date": "20260703",
-          "over1000_people": 83,
-          "over1000_pct": 58.52,
-          "over1000_shares": 301703244,
-          "over400_pct": 74.06,
-          "retail_people": 87469,
-          "retail_pct": 10.42,
-          "over1000_pct_chg": -0.25,
-          "over1000_people_chg": -4,
-          "retail_pct_chg": 0.17,
-          "over400_pct_chg": -0.4
-        },
-        {
           "date": "20260709",
           "over1000_people": 86,
           "over1000_pct": 59.53,
@@ -11486,10 +11434,10 @@
           "over400_pct": 74.31,
           "retail_people": 87635,
           "retail_pct": 10.42,
-          "over1000_pct_chg": 1.01,
-          "over1000_people_chg": 3,
-          "retail_pct_chg": 0.0,
-          "over400_pct_chg": 0.25
+          "over1000_pct_chg": 0.1,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": 1.03,
+          "over400_pct_chg": -0.93
         },
         {
           "date": "20260717",
@@ -12094,6 +12042,32 @@
           "over400_pct_chg": -0.08
         },
         {
+          "date": "20261030",
+          "over1000_people": 147,
+          "over1000_pct": 32.08,
+          "over1000_shares": 637258601,
+          "over400_pct": 36.53,
+          "retail_people": 501716,
+          "retail_pct": 51.4,
+          "over1000_pct_chg": -1.78,
+          "over1000_people_chg": 1,
+          "retail_pct_chg": 1.54,
+          "over400_pct_chg": -1.88
+        },
+        {
+          "date": "20261106",
+          "over1000_people": 143,
+          "over1000_pct": 30.97,
+          "over1000_shares": 615340838,
+          "over400_pct": 35.5,
+          "retail_people": 501272,
+          "retail_pct": 52.4,
+          "over1000_pct_chg": -1.11,
+          "over1000_people_chg": -4,
+          "retail_pct_chg": 1.0,
+          "over400_pct_chg": -1.03
+        },
+        {
           "date": "20261113",
           "over1000_people": 141,
           "over1000_pct": 30.59,
@@ -12101,10 +12075,10 @@
           "over400_pct": 35.04,
           "retail_people": 501681,
           "retail_pct": 53.02,
-          "over1000_pct_chg": -3.27,
-          "over1000_people_chg": -5,
-          "retail_pct_chg": 3.16,
-          "over400_pct_chg": -3.37
+          "over1000_pct_chg": -0.38,
+          "over1000_people_chg": -2,
+          "retail_pct_chg": 0.62,
+          "over400_pct_chg": -0.46
         },
         {
           "date": "20261120",
@@ -12583,6 +12557,32 @@
           "over400_pct_chg": 0.71
         },
         {
+          "date": "20260522",
+          "over1000_people": 73,
+          "over1000_pct": 63.5,
+          "over1000_shares": 425430247,
+          "over400_pct": 69.87,
+          "retail_people": 97660,
+          "retail_pct": 22.17,
+          "over1000_pct_chg": -0.66,
+          "over1000_people_chg": 1,
+          "retail_pct_chg": 0.26,
+          "over400_pct_chg": -0.19
+        },
+        {
+          "date": "20260529",
+          "over1000_people": 72,
+          "over1000_pct": 63.54,
+          "over1000_shares": 425659427,
+          "over400_pct": 69.93,
+          "retail_people": 97202,
+          "retail_pct": 21.62,
+          "over1000_pct_chg": 0.04,
+          "over1000_people_chg": -1,
+          "retail_pct_chg": -0.55,
+          "over400_pct_chg": 0.06
+        },
+        {
           "date": "20260605",
           "over1000_people": 75,
           "over1000_pct": 62.76,
@@ -12590,10 +12590,10 @@
           "over400_pct": 69.98,
           "retail_people": 104983,
           "retail_pct": 21.46,
-          "over1000_pct_chg": -1.4,
+          "over1000_pct_chg": -0.78,
           "over1000_people_chg": 3,
-          "retail_pct_chg": -0.45,
-          "over400_pct_chg": -0.08
+          "retail_pct_chg": -0.16,
+          "over400_pct_chg": 0.05
         },
         {
           "date": "20260612",
@@ -13068,6 +13068,32 @@
           "over400_pct_chg": -0.13
         },
         {
+          "date": "20260717",
+          "over1000_people": 156,
+          "over1000_pct": 33.19,
+          "over1000_shares": 1011751337,
+          "over400_pct": 37.21,
+          "retail_people": 396521,
+          "retail_pct": 46.95,
+          "over1000_pct_chg": -0.69,
+          "over1000_people_chg": 8,
+          "retail_pct_chg": 0.24,
+          "over400_pct_chg": -0.68
+        },
+        {
+          "date": "20260724",
+          "over1000_people": 151,
+          "over1000_pct": 32.4,
+          "over1000_shares": 987538572,
+          "over400_pct": 36.66,
+          "retail_people": 395787,
+          "retail_pct": 47.16,
+          "over1000_pct_chg": -0.79,
+          "over1000_people_chg": -5,
+          "retail_pct_chg": 0.21,
+          "over400_pct_chg": -0.55
+        },
+        {
           "date": "20260731",
           "over1000_people": 153,
           "over1000_pct": 32.05,
@@ -13075,10 +13101,10 @@
           "over400_pct": 36.3,
           "retail_people": 395152,
           "retail_pct": 47.31,
-          "over1000_pct_chg": -1.83,
-          "over1000_people_chg": 5,
-          "retail_pct_chg": 0.6,
-          "over400_pct_chg": -1.59
+          "over1000_pct_chg": -0.35,
+          "over1000_people_chg": 2,
+          "retail_pct_chg": 0.15,
+          "over400_pct_chg": -0.36
         },
         {
           "date": "20260807",
@@ -13449,6 +13475,32 @@
           "over400_pct_chg": 0.04
         },
         {
+          "date": "20260717",
+          "over1000_people": 261,
+          "over1000_pct": 73.49,
+          "over1000_shares": 1702302239,
+          "over400_pct": 78.45,
+          "retail_people": 214620,
+          "retail_pct": 15.78,
+          "over1000_pct_chg": 0.03,
+          "over1000_people_chg": -1,
+          "retail_pct_chg": -0.19,
+          "over400_pct_chg": 0.17
+        },
+        {
+          "date": "20260724",
+          "over1000_people": 262,
+          "over1000_pct": 73.7,
+          "over1000_shares": 1707021164,
+          "over400_pct": 78.64,
+          "retail_people": 211374,
+          "retail_pct": 15.67,
+          "over1000_pct_chg": 0.21,
+          "over1000_people_chg": 1,
+          "retail_pct_chg": -0.11,
+          "over400_pct_chg": 0.19
+        },
+        {
           "date": "20260731",
           "over1000_people": 264,
           "over1000_pct": 73.43,
@@ -13456,10 +13508,10 @@
           "over400_pct": 78.47,
           "retail_people": 211897,
           "retail_pct": 15.85,
-          "over1000_pct_chg": -0.03,
+          "over1000_pct_chg": -0.27,
           "over1000_people_chg": 2,
-          "retail_pct_chg": -0.12,
-          "over400_pct_chg": 0.19
+          "retail_pct_chg": 0.18,
+          "over400_pct_chg": -0.17
         },
         {
           "date": "20260807",
@@ -13765,32 +13817,6 @@
           "over400_pct_chg": -0.28
         },
         {
-          "date": "20260612",
-          "over1000_people": 92,
-          "over1000_pct": 78.0,
-          "over1000_shares": 677616758,
-          "over400_pct": 85.03,
-          "retail_people": 36387,
-          "retail_pct": 5.9,
-          "over1000_pct_chg": 0.35,
-          "over1000_people_chg": 3,
-          "retail_pct_chg": 0.07,
-          "over400_pct_chg": -0.2
-        },
-        {
-          "date": "20260618",
-          "over1000_people": 91,
-          "over1000_pct": 77.86,
-          "over1000_shares": 676561826,
-          "over400_pct": 84.96,
-          "retail_people": 36138,
-          "retail_pct": 5.87,
-          "over1000_pct_chg": -0.14,
-          "over1000_people_chg": -1,
-          "retail_pct_chg": -0.03,
-          "over400_pct_chg": -0.07
-        },
-        {
           "date": "20260626",
           "over1000_people": 92,
           "over1000_pct": 77.77,
@@ -13798,10 +13824,10 @@
           "over400_pct": 85.1,
           "retail_people": 35806,
           "retail_pct": 5.87,
-          "over1000_pct_chg": -0.09,
-          "over1000_people_chg": 1,
-          "retail_pct_chg": 0.0,
-          "over400_pct_chg": 0.14
+          "over1000_pct_chg": 0.12,
+          "over1000_people_chg": 3,
+          "retail_pct_chg": 0.04,
+          "over400_pct_chg": -0.13
         },
         {
           "date": "20260703",
@@ -14696,6 +14722,32 @@
           "over400_pct_chg": -1.15
         },
         {
+          "date": "20260814",
+          "over1000_people": 50,
+          "over1000_pct": 55.76,
+          "over1000_shares": 213086855,
+          "over400_pct": 60.08,
+          "retail_people": 97059,
+          "retail_pct": 32.89,
+          "over1000_pct_chg": -1.79,
+          "over1000_people_chg": -1,
+          "retail_pct_chg": 1.35,
+          "over400_pct_chg": -1.88
+        },
+        {
+          "date": "20260821",
+          "over1000_people": 49,
+          "over1000_pct": 51.85,
+          "over1000_shares": 198149192,
+          "over400_pct": 56.1,
+          "retail_people": 103371,
+          "retail_pct": 36.61,
+          "over1000_pct_chg": -3.91,
+          "over1000_people_chg": -1,
+          "retail_pct_chg": 3.72,
+          "over400_pct_chg": -3.98
+        },
+        {
           "date": "20260828",
           "over1000_people": 48,
           "over1000_pct": 52.07,
@@ -14703,10 +14755,10 @@
           "over400_pct": 57.24,
           "retail_people": 99986,
           "retail_pct": 34.79,
-          "over1000_pct_chg": -5.48,
-          "over1000_people_chg": -3,
-          "retail_pct_chg": 3.25,
-          "over400_pct_chg": -4.72
+          "over1000_pct_chg": 0.22,
+          "over1000_people_chg": -1,
+          "retail_pct_chg": -1.82,
+          "over400_pct_chg": 1.14
         },
         {
           "date": "20260904",
@@ -15341,6 +15393,32 @@
           "over400_pct_chg": 0.15
         },
         {
+          "date": "20260529",
+          "over1000_people": 191,
+          "over1000_pct": 69.21,
+          "over1000_shares": 1100906485,
+          "over400_pct": 76.79,
+          "retail_people": 293441,
+          "retail_pct": 14.48,
+          "over1000_pct_chg": 0.61,
+          "over1000_people_chg": 2,
+          "retail_pct_chg": -0.8,
+          "over400_pct_chg": 0.79
+        },
+        {
+          "date": "20260605",
+          "over1000_people": 191,
+          "over1000_pct": 68.44,
+          "over1000_shares": 1088948295,
+          "over400_pct": 75.68,
+          "retail_people": 325533,
+          "retail_pct": 15.19,
+          "over1000_pct_chg": -0.77,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": 0.71,
+          "over400_pct_chg": -1.11
+        },
+        {
           "date": "20260612",
           "over1000_people": 193,
           "over1000_pct": 68.15,
@@ -15348,10 +15426,10 @@
           "over400_pct": 75.3,
           "retail_people": 345582,
           "retail_pct": 15.76,
-          "over1000_pct_chg": -0.45,
-          "over1000_people_chg": 4,
-          "retail_pct_chg": 0.48,
-          "over400_pct_chg": -0.7
+          "over1000_pct_chg": -0.29,
+          "over1000_people_chg": 2,
+          "retail_pct_chg": 0.57,
+          "over400_pct_chg": -0.38
         },
         {
           "date": "20260618",
@@ -15787,6 +15865,32 @@
           "over400_pct_chg": 2.46
         },
         {
+          "date": "20260703",
+          "over1000_people": 39,
+          "over1000_pct": 80.73,
+          "over1000_shares": 521662945,
+          "over400_pct": 85.64,
+          "retail_people": 84768,
+          "retail_pct": 8.27,
+          "over1000_pct_chg": 0.58,
+          "over1000_people_chg": 1,
+          "retail_pct_chg": -1.04,
+          "over400_pct_chg": 0.82
+        },
+        {
+          "date": "20260709",
+          "over1000_people": 44,
+          "over1000_pct": 81.35,
+          "over1000_shares": 525693699,
+          "over400_pct": 85.59,
+          "retail_people": 85434,
+          "retail_pct": 8.06,
+          "over1000_pct_chg": 0.62,
+          "over1000_people_chg": 5,
+          "retail_pct_chg": -0.21,
+          "over400_pct_chg": -0.05
+        },
+        {
           "date": "20260717",
           "over1000_people": 46,
           "over1000_pct": 81.15,
@@ -15794,10 +15898,10 @@
           "over400_pct": 85.68,
           "retail_people": 82186,
           "retail_pct": 7.72,
-          "over1000_pct_chg": 1.0,
-          "over1000_people_chg": 8,
-          "retail_pct_chg": -1.59,
-          "over400_pct_chg": 0.86
+          "over1000_pct_chg": -0.2,
+          "over1000_people_chg": 2,
+          "retail_pct_chg": -0.34,
+          "over400_pct_chg": 0.09
         },
         {
           "date": "20260724",
@@ -16116,6 +16220,32 @@
           "over400_pct_chg": 0.78
         },
         {
+          "date": "20260605",
+          "over1000_people": 54,
+          "over1000_pct": 67.69,
+          "over1000_shares": 356682237,
+          "over400_pct": 73.44,
+          "retail_people": 115172,
+          "retail_pct": 19.06,
+          "over1000_pct_chg": 0.64,
+          "over1000_people_chg": -1,
+          "retail_pct_chg": -0.14,
+          "over400_pct_chg": 0.65
+        },
+        {
+          "date": "20260612",
+          "over1000_people": 52,
+          "over1000_pct": 65.82,
+          "over1000_shares": 346858807,
+          "over400_pct": 72.32,
+          "retail_people": 121537,
+          "retail_pct": 20.15,
+          "over1000_pct_chg": -1.87,
+          "over1000_people_chg": -2,
+          "retail_pct_chg": 1.09,
+          "over400_pct_chg": -1.12
+        },
+        {
           "date": "20260618",
           "over1000_people": 57,
           "over1000_pct": 66.71,
@@ -16123,10 +16253,10 @@
           "over400_pct": 73.08,
           "retail_people": 117810,
           "retail_pct": 19.23,
-          "over1000_pct_chg": -0.34,
-          "over1000_people_chg": 2,
-          "retail_pct_chg": 0.03,
-          "over400_pct_chg": 0.29
+          "over1000_pct_chg": 0.89,
+          "over1000_people_chg": 5,
+          "retail_pct_chg": -0.92,
+          "over400_pct_chg": 0.76
         },
         {
           "date": "20260626",
@@ -16783,32 +16913,6 @@
           "over400_pct_chg": 0.15
         },
         {
-          "date": "20261106",
-          "over1000_people": 407,
-          "over1000_pct": 81.52,
-          "over1000_shares": 4402731922,
-          "over400_pct": 84.65,
-          "retail_people": 179035,
-          "retail_pct": 10.18,
-          "over1000_pct_chg": 0.93,
-          "over1000_people_chg": 3,
-          "retail_pct_chg": -0.55,
-          "over400_pct_chg": 0.89
-        },
-        {
-          "date": "20261113",
-          "over1000_people": 412,
-          "over1000_pct": 82.28,
-          "over1000_shares": 4443966405,
-          "over400_pct": 85.37,
-          "retail_people": 173531,
-          "retail_pct": 9.63,
-          "over1000_pct_chg": 0.76,
-          "over1000_people_chg": 5,
-          "retail_pct_chg": -0.55,
-          "over400_pct_chg": 0.72
-        },
-        {
           "date": "20261120",
           "over1000_people": 415,
           "over1000_pct": 82.73,
@@ -16816,10 +16920,10 @@
           "over400_pct": 85.86,
           "retail_people": 170515,
           "retail_pct": 9.31,
-          "over1000_pct_chg": 0.45,
-          "over1000_people_chg": 3,
-          "retail_pct_chg": -0.32,
-          "over400_pct_chg": 0.49
+          "over1000_pct_chg": 2.14,
+          "over1000_people_chg": 11,
+          "retail_pct_chg": -1.42,
+          "over400_pct_chg": 2.1
         },
         {
           "date": "20261127",
@@ -18978,32 +19082,6 @@
           "over400_pct_chg": -0.42
         },
         {
-          "date": "20260626",
-          "over1000_people": 195,
-          "over1000_pct": 63.25,
-          "over1000_shares": 1082544398,
-          "over400_pct": 69.13,
-          "retail_people": 113820,
-          "retail_pct": 19.98,
-          "over1000_pct_chg": 0.23,
-          "over1000_people_chg": 3,
-          "retail_pct_chg": -0.07,
-          "over400_pct_chg": 0.25
-        },
-        {
-          "date": "20260703",
-          "over1000_people": 204,
-          "over1000_pct": 63.66,
-          "over1000_shares": 1089622321,
-          "over400_pct": 69.29,
-          "retail_people": 113678,
-          "retail_pct": 19.97,
-          "over1000_pct_chg": 0.41,
-          "over1000_people_chg": 9,
-          "retail_pct_chg": -0.01,
-          "over400_pct_chg": 0.16
-        },
-        {
           "date": "20260709",
           "over1000_people": 199,
           "over1000_pct": 63.41,
@@ -19011,10 +19089,10 @@
           "over400_pct": 69.3,
           "retail_people": 113526,
           "retail_pct": 19.89,
-          "over1000_pct_chg": -0.25,
-          "over1000_people_chg": -5,
-          "retail_pct_chg": -0.08,
-          "over400_pct_chg": 0.01
+          "over1000_pct_chg": 0.39,
+          "over1000_people_chg": 7,
+          "retail_pct_chg": -0.16,
+          "over400_pct_chg": 0.42
         },
         {
           "date": "20260717",
@@ -22377,6 +22455,32 @@
           "over400_pct_chg": 0.13
         },
         {
+          "date": "20260911",
+          "over1000_people": 64,
+          "over1000_pct": 58.98,
+          "over1000_shares": 231274711,
+          "over400_pct": 69.12,
+          "retail_people": 27792,
+          "retail_pct": 18.46,
+          "over1000_pct_chg": -0.33,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": 0.02,
+          "over400_pct_chg": -0.14
+        },
+        {
+          "date": "20260918",
+          "over1000_people": 66,
+          "over1000_pct": 59.13,
+          "over1000_shares": 231865252,
+          "over400_pct": 68.59,
+          "retail_people": 28078,
+          "retail_pct": 18.73,
+          "over1000_pct_chg": 0.15,
+          "over1000_people_chg": 2,
+          "retail_pct_chg": 0.27,
+          "over400_pct_chg": -0.53
+        },
+        {
           "date": "20260924",
           "over1000_people": 67,
           "over1000_pct": 59.99,
@@ -22384,10 +22488,10 @@
           "over400_pct": 69.52,
           "retail_people": 28023,
           "retail_pct": 18.73,
-          "over1000_pct_chg": 0.68,
-          "over1000_people_chg": 3,
-          "retail_pct_chg": 0.29,
-          "over400_pct_chg": 0.26
+          "over1000_pct_chg": 0.86,
+          "over1000_people_chg": 1,
+          "retail_pct_chg": 0.0,
+          "over400_pct_chg": 0.93
         },
         {
           "date": "20261002",
@@ -23100,6 +23204,32 @@
           "over400_pct_chg": 0.19
         },
         {
+          "date": "20260807",
+          "over1000_people": 70,
+          "over1000_pct": 80.49,
+          "over1000_shares": 836874229,
+          "over400_pct": 84.77,
+          "retail_people": 70970,
+          "retail_pct": 10.29,
+          "over1000_pct_chg": -0.41,
+          "over1000_people_chg": 1,
+          "retail_pct_chg": 0.36,
+          "over400_pct_chg": -0.53
+        },
+        {
+          "date": "20260814",
+          "over1000_people": 70,
+          "over1000_pct": 80.07,
+          "over1000_shares": 832492246,
+          "over400_pct": 84.25,
+          "retail_people": 72557,
+          "retail_pct": 10.65,
+          "over1000_pct_chg": -0.42,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": 0.36,
+          "over400_pct_chg": -0.52
+        },
+        {
           "date": "20260821",
           "over1000_people": 69,
           "over1000_pct": 79.9,
@@ -23107,10 +23237,10 @@
           "over400_pct": 84.15,
           "retail_people": 73392,
           "retail_pct": 10.78,
-          "over1000_pct_chg": -1.0,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": 0.85,
-          "over400_pct_chg": -1.15
+          "over1000_pct_chg": -0.17,
+          "over1000_people_chg": -1,
+          "retail_pct_chg": 0.13,
+          "over400_pct_chg": -0.1
         },
         {
           "date": "20260828",
@@ -24295,32 +24425,6 @@
           "over400_pct_chg": 0.17
         },
         {
-          "date": "20260807",
-          "over1000_people": 232,
-          "over1000_pct": 90.0,
-          "over1000_shares": 3351114476,
-          "over400_pct": 92.32,
-          "retail_people": 61227,
-          "retail_pct": 4.85,
-          "over1000_pct_chg": -0.24,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": 0.13,
-          "over400_pct_chg": -0.29
-        },
-        {
-          "date": "20260814",
-          "over1000_people": 229,
-          "over1000_pct": 89.49,
-          "over1000_shares": 3332118510,
-          "over400_pct": 91.91,
-          "retail_people": 63178,
-          "retail_pct": 5.06,
-          "over1000_pct_chg": -0.51,
-          "over1000_people_chg": -3,
-          "retail_pct_chg": 0.21,
-          "over400_pct_chg": -0.41
-        },
-        {
           "date": "20260821",
           "over1000_people": 228,
           "over1000_pct": 89.76,
@@ -24328,10 +24432,10 @@
           "over400_pct": 92.27,
           "retail_people": 61919,
           "retail_pct": 4.83,
-          "over1000_pct_chg": 0.27,
-          "over1000_people_chg": -1,
-          "retail_pct_chg": -0.23,
-          "over400_pct_chg": 0.36
+          "over1000_pct_chg": -0.48,
+          "over1000_people_chg": -4,
+          "retail_pct_chg": 0.11,
+          "over400_pct_chg": -0.34
         },
         {
           "date": "20260828",
@@ -26145,413 +26249,6 @@
         }
       ]
     },
-    "3017": {
-      "latest": {
-        "date": "20261127",
-        "over1000_people": 52,
-        "over1000_pct": 53.91,
-        "over1000_shares": 213220141,
-        "over400_pct": 67.67,
-        "retail_people": 113794,
-        "retail_pct": 14.17,
-        "over1000_pct_chg": 0.35,
-        "over1000_people_chg": 0,
-        "retail_pct_chg": -0.07,
-        "over400_pct_chg": 0.46
-      },
-      "history": [
-        {
-          "date": "20260508",
-          "over1000_people": 55,
-          "over1000_pct": 53.5,
-          "over1000_shares": 210010821,
-          "over400_pct": 65.99,
-          "retail_people": 135182,
-          "retail_pct": 16.14,
-          "over1000_pct_chg": 0.0,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": 0.0,
-          "over400_pct_chg": 0.0
-        },
-        {
-          "date": "20260515",
-          "over1000_people": 55,
-          "over1000_pct": 53.28,
-          "over1000_shares": 209149262,
-          "over400_pct": 65.99,
-          "retail_people": 141175,
-          "retail_pct": 16.21,
-          "over1000_pct_chg": -0.22,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": 0.07,
-          "over400_pct_chg": 0.0
-        },
-        {
-          "date": "20260522",
-          "over1000_people": 53,
-          "over1000_pct": 52.54,
-          "over1000_shares": 206274439,
-          "over400_pct": 65.84,
-          "retail_people": 145957,
-          "retail_pct": 16.57,
-          "over1000_pct_chg": -0.74,
-          "over1000_people_chg": -2,
-          "retail_pct_chg": 0.36,
-          "over400_pct_chg": -0.15
-        },
-        {
-          "date": "20260529",
-          "over1000_people": 54,
-          "over1000_pct": 52.92,
-          "over1000_shares": 207734844,
-          "over400_pct": 65.72,
-          "retail_people": 142015,
-          "retail_pct": 16.21,
-          "over1000_pct_chg": 0.38,
-          "over1000_people_chg": 1,
-          "retail_pct_chg": -0.36,
-          "over400_pct_chg": -0.12
-        },
-        {
-          "date": "20260605",
-          "over1000_people": 52,
-          "over1000_pct": 52.07,
-          "over1000_shares": 204424731,
-          "over400_pct": 65.47,
-          "retail_people": 141532,
-          "retail_pct": 16.03,
-          "over1000_pct_chg": -0.85,
-          "over1000_people_chg": -2,
-          "retail_pct_chg": -0.18,
-          "over400_pct_chg": -0.25
-        },
-        {
-          "date": "20260612",
-          "over1000_people": 52,
-          "over1000_pct": 51.68,
-          "over1000_shares": 202886094,
-          "over400_pct": 64.77,
-          "retail_people": 154686,
-          "retail_pct": 16.86,
-          "over1000_pct_chg": -0.39,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": 0.83,
-          "over400_pct_chg": -0.7
-        },
-        {
-          "date": "20260618",
-          "over1000_people": 53,
-          "over1000_pct": 52.04,
-          "over1000_shares": 204313731,
-          "over400_pct": 65.17,
-          "retail_people": 157203,
-          "retail_pct": 17.11,
-          "over1000_pct_chg": 0.36,
-          "over1000_people_chg": 1,
-          "retail_pct_chg": 0.25,
-          "over400_pct_chg": 0.4
-        },
-        {
-          "date": "20260626",
-          "over1000_people": 53,
-          "over1000_pct": 52.29,
-          "over1000_shares": 205345595,
-          "over400_pct": 65.59,
-          "retail_people": 153396,
-          "retail_pct": 16.83,
-          "over1000_pct_chg": 0.25,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": -0.28,
-          "over400_pct_chg": 0.42
-        },
-        {
-          "date": "20260703",
-          "over1000_people": 55,
-          "over1000_pct": 52.77,
-          "over1000_shares": 207249724,
-          "over400_pct": 65.59,
-          "retail_people": 142272,
-          "retail_pct": 16.2,
-          "over1000_pct_chg": 0.48,
-          "over1000_people_chg": 2,
-          "retail_pct_chg": -0.63,
-          "over400_pct_chg": 0.0
-        },
-        {
-          "date": "20260709",
-          "over1000_people": 53,
-          "over1000_pct": 52.18,
-          "over1000_shares": 204952106,
-          "over400_pct": 65.29,
-          "retail_people": 143008,
-          "retail_pct": 16.34,
-          "over1000_pct_chg": -0.59,
-          "over1000_people_chg": -2,
-          "retail_pct_chg": 0.14,
-          "over400_pct_chg": -0.3
-        },
-        {
-          "date": "20260717",
-          "over1000_people": 53,
-          "over1000_pct": 52.3,
-          "over1000_shares": 205432054,
-          "over400_pct": 65.24,
-          "retail_people": 146439,
-          "retail_pct": 16.55,
-          "over1000_pct_chg": 0.12,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": 0.21,
-          "over400_pct_chg": -0.05
-        },
-        {
-          "date": "20260724",
-          "over1000_people": 54,
-          "over1000_pct": 52.94,
-          "over1000_shares": 207920907,
-          "over400_pct": 65.81,
-          "retail_people": 140372,
-          "retail_pct": 16.07,
-          "over1000_pct_chg": 0.64,
-          "over1000_people_chg": 1,
-          "retail_pct_chg": -0.48,
-          "over400_pct_chg": 0.57
-        },
-        {
-          "date": "20260731",
-          "over1000_people": 52,
-          "over1000_pct": 52.32,
-          "over1000_shares": 206355220,
-          "over400_pct": 66.11,
-          "retail_people": 141341,
-          "retail_pct": 16.32,
-          "over1000_pct_chg": -0.62,
-          "over1000_people_chg": -2,
-          "retail_pct_chg": 0.25,
-          "over400_pct_chg": 0.3
-        },
-        {
-          "date": "20260807",
-          "over1000_people": 54,
-          "over1000_pct": 53.32,
-          "over1000_shares": 210330563,
-          "over400_pct": 67.46,
-          "retail_people": 116178,
-          "retail_pct": 14.48,
-          "over1000_pct_chg": 1.0,
-          "over1000_people_chg": 2,
-          "retail_pct_chg": -1.84,
-          "over400_pct_chg": 1.35
-        },
-        {
-          "date": "20260814",
-          "over1000_people": 56,
-          "over1000_pct": 54.58,
-          "over1000_shares": 215284709,
-          "over400_pct": 68.94,
-          "retail_people": 103313,
-          "retail_pct": 13.51,
-          "over1000_pct_chg": 1.26,
-          "over1000_people_chg": 2,
-          "retail_pct_chg": -0.97,
-          "over400_pct_chg": 1.48
-        },
-        {
-          "date": "20260821",
-          "over1000_people": 56,
-          "over1000_pct": 54.6,
-          "over1000_shares": 215365869,
-          "over400_pct": 68.52,
-          "retail_people": 104518,
-          "retail_pct": 13.6,
-          "over1000_pct_chg": 0.02,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": 0.09,
-          "over400_pct_chg": -0.42
-        },
-        {
-          "date": "20260828",
-          "over1000_people": 57,
-          "over1000_pct": 54.59,
-          "over1000_shares": 215320172,
-          "over400_pct": 68.49,
-          "retail_people": 100824,
-          "retail_pct": 13.41,
-          "over1000_pct_chg": -0.01,
-          "over1000_people_chg": 1,
-          "retail_pct_chg": -0.19,
-          "over400_pct_chg": -0.03
-        },
-        {
-          "date": "20260904",
-          "over1000_people": 59,
-          "over1000_pct": 55.14,
-          "over1000_shares": 217489899,
-          "over400_pct": 68.66,
-          "retail_people": 98066,
-          "retail_pct": 13.3,
-          "over1000_pct_chg": 0.55,
-          "over1000_people_chg": 2,
-          "retail_pct_chg": -0.11,
-          "over400_pct_chg": 0.17
-        },
-        {
-          "date": "20260911",
-          "over1000_people": 56,
-          "over1000_pct": 54.65,
-          "over1000_shares": 215556547,
-          "over400_pct": 68.37,
-          "retail_people": 98190,
-          "retail_pct": 13.29,
-          "over1000_pct_chg": -0.49,
-          "over1000_people_chg": -3,
-          "retail_pct_chg": -0.01,
-          "over400_pct_chg": -0.29
-        },
-        {
-          "date": "20260918",
-          "over1000_people": 58,
-          "over1000_pct": 55.03,
-          "over1000_shares": 217071153,
-          "over400_pct": 67.72,
-          "retail_people": 100509,
-          "retail_pct": 13.49,
-          "over1000_pct_chg": 0.38,
-          "over1000_people_chg": 2,
-          "retail_pct_chg": 0.2,
-          "over400_pct_chg": -0.65
-        },
-        {
-          "date": "20260924",
-          "over1000_people": 57,
-          "over1000_pct": 54.56,
-          "over1000_shares": 215263309,
-          "over400_pct": 67.59,
-          "retail_people": 97163,
-          "retail_pct": 13.47,
-          "over1000_pct_chg": -0.47,
-          "over1000_people_chg": -1,
-          "retail_pct_chg": -0.02,
-          "over400_pct_chg": -0.13
-        },
-        {
-          "date": "20261002",
-          "over1000_people": 57,
-          "over1000_pct": 54.39,
-          "over1000_shares": 215118528,
-          "over400_pct": 68.36,
-          "retail_people": 99091,
-          "retail_pct": 13.37,
-          "over1000_pct_chg": -0.17,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": -0.1,
-          "over400_pct_chg": 0.77
-        },
-        {
-          "date": "20261008",
-          "over1000_people": 59,
-          "over1000_pct": 54.68,
-          "over1000_shares": 216233677,
-          "over400_pct": 67.84,
-          "retail_people": 99715,
-          "retail_pct": 13.58,
-          "over1000_pct_chg": 0.29,
-          "over1000_people_chg": 2,
-          "retail_pct_chg": 0.21,
-          "over400_pct_chg": -0.52
-        },
-        {
-          "date": "20261016",
-          "over1000_people": 55,
-          "over1000_pct": 53.85,
-          "over1000_shares": 212969264,
-          "over400_pct": 67.37,
-          "retail_people": 108905,
-          "retail_pct": 14.05,
-          "over1000_pct_chg": -0.83,
-          "over1000_people_chg": -4,
-          "retail_pct_chg": 0.47,
-          "over400_pct_chg": -0.47
-        },
-        {
-          "date": "20261022",
-          "over1000_people": 54,
-          "over1000_pct": 53.88,
-          "over1000_shares": 213098319,
-          "over400_pct": 67.37,
-          "retail_people": 107786,
-          "retail_pct": 13.92,
-          "over1000_pct_chg": 0.03,
-          "over1000_people_chg": -1,
-          "retail_pct_chg": -0.13,
-          "over400_pct_chg": 0.0
-        },
-        {
-          "date": "20261030",
-          "over1000_people": 53,
-          "over1000_pct": 53.74,
-          "over1000_shares": 212515402,
-          "over400_pct": 67.12,
-          "retail_people": 108407,
-          "retail_pct": 13.98,
-          "over1000_pct_chg": -0.14,
-          "over1000_people_chg": -1,
-          "retail_pct_chg": 0.06,
-          "over400_pct_chg": -0.25
-        },
-        {
-          "date": "20261106",
-          "over1000_people": 53,
-          "over1000_pct": 53.42,
-          "over1000_shares": 211258796,
-          "over400_pct": 67.08,
-          "retail_people": 111035,
-          "retail_pct": 14.05,
-          "over1000_pct_chg": -0.32,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": 0.07,
-          "over400_pct_chg": -0.04
-        },
-        {
-          "date": "20261113",
-          "over1000_people": 53,
-          "over1000_pct": 53.75,
-          "over1000_shares": 212577547,
-          "over400_pct": 67.11,
-          "retail_people": 113058,
-          "retail_pct": 14.22,
-          "over1000_pct_chg": 0.33,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": 0.17,
-          "over400_pct_chg": 0.03
-        },
-        {
-          "date": "20261120",
-          "over1000_people": 52,
-          "over1000_pct": 53.56,
-          "over1000_shares": 211814746,
-          "over400_pct": 67.21,
-          "retail_people": 115554,
-          "retail_pct": 14.24,
-          "over1000_pct_chg": -0.19,
-          "over1000_people_chg": -1,
-          "retail_pct_chg": 0.02,
-          "over400_pct_chg": 0.1
-        },
-        {
-          "date": "20261127",
-          "over1000_people": 52,
-          "over1000_pct": 53.91,
-          "over1000_shares": 213220141,
-          "over400_pct": 67.67,
-          "retail_people": 113794,
-          "retail_pct": 14.17,
-          "over1000_pct_chg": 0.35,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": -0.07,
-          "over400_pct_chg": 0.46
-        }
-      ]
-    },
     "3231": {
       "latest": {
         "date": "20261127",
@@ -27434,6 +27131,19 @@
           "over400_pct_chg": 0.02
         },
         {
+          "date": "20260605",
+          "over1000_people": 49,
+          "over1000_pct": 57.65,
+          "over1000_shares": 685365070,
+          "over400_pct": 60.62,
+          "retail_people": 101040,
+          "retail_pct": 27.65,
+          "over1000_pct_chg": 0.63,
+          "over1000_people_chg": 4,
+          "retail_pct_chg": -0.41,
+          "over400_pct_chg": 0.5
+        },
+        {
           "date": "20260612",
           "over1000_people": 51,
           "over1000_pct": 57.86,
@@ -27441,10 +27151,10 @@
           "over400_pct": 60.74,
           "retail_people": 100605,
           "retail_pct": 27.57,
-          "over1000_pct_chg": 0.84,
-          "over1000_people_chg": 6,
-          "retail_pct_chg": -0.49,
-          "over400_pct_chg": 0.62
+          "over1000_pct_chg": 0.21,
+          "over1000_people_chg": 2,
+          "retail_pct_chg": -0.08,
+          "over400_pct_chg": 0.12
         },
         {
           "date": "20260618",
@@ -28010,32 +27720,6 @@
           "over400_pct_chg": 0.03
         },
         {
-          "date": "20260911",
-          "over1000_people": 31,
-          "over1000_pct": 49.59,
-          "over1000_shares": 294454541,
-          "over400_pct": 52.92,
-          "retail_people": 75121,
-          "retail_pct": 32.48,
-          "over1000_pct_chg": -0.03,
-          "over1000_people_chg": -1,
-          "retail_pct_chg": -0.07,
-          "over400_pct_chg": 0.1
-        },
-        {
-          "date": "20260918",
-          "over1000_people": 32,
-          "over1000_pct": 49.95,
-          "over1000_shares": 296615048,
-          "over400_pct": 53.11,
-          "retail_people": 74974,
-          "retail_pct": 32.37,
-          "over1000_pct_chg": 0.36,
-          "over1000_people_chg": 1,
-          "retail_pct_chg": -0.11,
-          "over400_pct_chg": 0.19
-        },
-        {
           "date": "20260924",
           "over1000_people": 31,
           "over1000_pct": 49.93,
@@ -28043,10 +27727,10 @@
           "over400_pct": 53.1,
           "retail_people": 74874,
           "retail_pct": 32.37,
-          "over1000_pct_chg": -0.02,
+          "over1000_pct_chg": 0.31,
           "over1000_people_chg": -1,
-          "retail_pct_chg": 0.0,
-          "over400_pct_chg": -0.01
+          "retail_pct_chg": -0.18,
+          "over400_pct_chg": 0.28
         },
         {
           "date": "20261002",
@@ -29390,19 +29074,32 @@
     },
     "1722": {
       "latest": {
-        "date": "20261127",
-        "over1000_people": 70,
-        "over1000_pct": 56.54,
-        "over1000_shares": 554104326,
+        "date": "20261113",
+        "over1000_people": 66,
+        "over1000_pct": 56.72,
+        "over1000_shares": 555867051,
         "over400_pct": 62.24,
-        "retail_people": 121237,
-        "retail_pct": 23.73,
-        "over1000_pct_chg": -0.06,
-        "over1000_people_chg": 1,
-        "retail_pct_chg": -0.05,
-        "over400_pct_chg": 0.35
+        "retail_people": 121315,
+        "retail_pct": 23.63,
+        "over1000_pct_chg": -0.28,
+        "over1000_people_chg": -1,
+        "retail_pct_chg": 0.17,
+        "over400_pct_chg": -0.26
       },
       "history": [
+        {
+          "date": "20260508",
+          "over1000_people": 65,
+          "over1000_pct": 58.98,
+          "over1000_shares": 578011063,
+          "over400_pct": 64.42,
+          "retail_people": 128463,
+          "retail_pct": 23.22,
+          "over1000_pct_chg": 0.0,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": 0.0,
+          "over400_pct_chg": 0.0
+        },
         {
           "date": "20260515",
           "over1000_people": 66,
@@ -29412,9 +29109,9 @@
           "retail_people": 127623,
           "retail_pct": 23.09,
           "over1000_pct_chg": 0.0,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": 0.0,
-          "over400_pct_chg": 0.0
+          "over1000_people_chg": 1,
+          "retail_pct_chg": -0.13,
+          "over400_pct_chg": 0.06
         },
         {
           "date": "20260522",
@@ -29753,32 +29450,6 @@
           "over1000_people_chg": -1,
           "retail_pct_chg": 0.17,
           "over400_pct_chg": -0.26
-        },
-        {
-          "date": "20261120",
-          "over1000_people": 69,
-          "over1000_pct": 56.6,
-          "over1000_shares": 554774489,
-          "over400_pct": 61.89,
-          "retail_people": 121338,
-          "retail_pct": 23.78,
-          "over1000_pct_chg": -0.12,
-          "over1000_people_chg": 3,
-          "retail_pct_chg": 0.15,
-          "over400_pct_chg": -0.35
-        },
-        {
-          "date": "20261127",
-          "over1000_people": 70,
-          "over1000_pct": 56.54,
-          "over1000_shares": 554104326,
-          "over400_pct": 62.24,
-          "retail_people": 121237,
-          "retail_pct": 23.73,
-          "over1000_pct_chg": -0.06,
-          "over1000_people_chg": 1,
-          "retail_pct_chg": -0.05,
-          "over400_pct_chg": 0.35
         }
       ]
     },
@@ -36111,6 +35782,32 @@
           "over400_pct_chg": -0.02
         },
         {
+          "date": "20260828",
+          "over1000_people": 97,
+          "over1000_pct": 69.33,
+          "over1000_shares": 364446366,
+          "over400_pct": 79.34,
+          "retail_people": 35964,
+          "retail_pct": 9.73,
+          "over1000_pct_chg": -0.12,
+          "over1000_people_chg": 2,
+          "retail_pct_chg": 0.1,
+          "over400_pct_chg": -0.21
+        },
+        {
+          "date": "20260904",
+          "over1000_people": 96,
+          "over1000_pct": 69.11,
+          "over1000_shares": 363282527,
+          "over400_pct": 79.63,
+          "retail_people": 34677,
+          "retail_pct": 9.35,
+          "over1000_pct_chg": -0.22,
+          "over1000_people_chg": -1,
+          "retail_pct_chg": -0.38,
+          "over400_pct_chg": 0.29
+        },
+        {
           "date": "20260911",
           "over1000_people": 93,
           "over1000_pct": 68.76,
@@ -36118,10 +35815,10 @@
           "over400_pct": 79.53,
           "retail_people": 35363,
           "retail_pct": 9.26,
-          "over1000_pct_chg": -0.69,
-          "over1000_people_chg": -2,
-          "retail_pct_chg": -0.37,
-          "over400_pct_chg": -0.02
+          "over1000_pct_chg": -0.35,
+          "over1000_people_chg": -3,
+          "retail_pct_chg": -0.09,
+          "over400_pct_chg": -0.1
         },
         {
           "date": "20260918",
@@ -40549,32 +40246,6 @@
           "over400_pct_chg": -1.09
         },
         {
-          "date": "20260821",
-          "over1000_people": 93,
-          "over1000_pct": 56.36,
-          "over1000_shares": 427870010,
-          "over400_pct": 62.41,
-          "retail_people": 183414,
-          "retail_pct": 28.97,
-          "over1000_pct_chg": -0.09,
-          "over1000_people_chg": 3,
-          "retail_pct_chg": 0.33,
-          "over400_pct_chg": -0.4
-        },
-        {
-          "date": "20260828",
-          "over1000_people": 91,
-          "over1000_pct": 55.56,
-          "over1000_shares": 421815205,
-          "over400_pct": 61.61,
-          "retail_people": 186938,
-          "retail_pct": 29.86,
-          "over1000_pct_chg": -0.8,
-          "over1000_people_chg": -2,
-          "retail_pct_chg": 0.89,
-          "over400_pct_chg": -0.8
-        },
-        {
           "date": "20260904",
           "over1000_people": 94,
           "over1000_pct": 56.08,
@@ -40582,10 +40253,10 @@
           "over400_pct": 62.19,
           "retail_people": 185354,
           "retail_pct": 29.35,
-          "over1000_pct_chg": 0.52,
-          "over1000_people_chg": 3,
-          "retail_pct_chg": -0.51,
-          "over400_pct_chg": 0.58
+          "over1000_pct_chg": -0.37,
+          "over1000_people_chg": 4,
+          "retail_pct_chg": 0.71,
+          "over400_pct_chg": -0.62
         },
         {
           "date": "20260911",
@@ -40865,6 +40536,32 @@
           "over400_pct_chg": -2.01
         },
         {
+          "date": "20260703",
+          "over1000_people": 27,
+          "over1000_pct": 37.4,
+          "over1000_shares": 68764936,
+          "over400_pct": 51.66,
+          "retail_people": 66128,
+          "retail_pct": 33.88,
+          "over1000_pct_chg": 0.34,
+          "over1000_people_chg": -2,
+          "retail_pct_chg": -1.59,
+          "over400_pct_chg": 1.34
+        },
+        {
+          "date": "20260709",
+          "over1000_people": 28,
+          "over1000_pct": 38.5,
+          "over1000_shares": 70826096,
+          "over400_pct": 51.65,
+          "retail_people": 65276,
+          "retail_pct": 33.21,
+          "over1000_pct_chg": 1.1,
+          "over1000_people_chg": 1,
+          "retail_pct_chg": -0.67,
+          "over400_pct_chg": -0.01
+        },
+        {
           "date": "20260717",
           "over1000_people": 31,
           "over1000_pct": 42.89,
@@ -40872,10 +40569,10 @@
           "over400_pct": 55.83,
           "retail_people": 60655,
           "retail_pct": 28.99,
-          "over1000_pct_chg": 5.83,
-          "over1000_people_chg": 2,
-          "retail_pct_chg": -6.48,
-          "over400_pct_chg": 5.51
+          "over1000_pct_chg": 4.39,
+          "over1000_people_chg": 3,
+          "retail_pct_chg": -4.22,
+          "over400_pct_chg": 4.18
         },
         {
           "date": "20260724",
@@ -42164,6 +41861,32 @@
           "over400_pct_chg": -0.48
         },
         {
+          "date": "20260828",
+          "over1000_people": 13,
+          "over1000_pct": 23.36,
+          "over1000_shares": 60882621,
+          "over400_pct": 29.06,
+          "retail_people": 114375,
+          "retail_pct": 58.46,
+          "over1000_pct_chg": -0.07,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": -0.31,
+          "over400_pct_chg": 0.25
+        },
+        {
+          "date": "20260904",
+          "over1000_people": 12,
+          "over1000_pct": 22.95,
+          "over1000_shares": 59820306,
+          "over400_pct": 29.42,
+          "retail_people": 114136,
+          "retail_pct": 58.28,
+          "over1000_pct_chg": -0.41,
+          "over1000_people_chg": -1,
+          "retail_pct_chg": -0.18,
+          "over400_pct_chg": 0.36
+        },
+        {
           "date": "20260911",
           "over1000_people": 11,
           "over1000_pct": 22.54,
@@ -42171,10 +41894,10 @@
           "over400_pct": 29.02,
           "retail_people": 114106,
           "retail_pct": 58.31,
-          "over1000_pct_chg": -0.89,
-          "over1000_people_chg": -2,
-          "retail_pct_chg": -0.46,
-          "over400_pct_chg": 0.21
+          "over1000_pct_chg": -0.41,
+          "over1000_people_chg": -1,
+          "retail_pct_chg": 0.03,
+          "over400_pct_chg": -0.4
         },
         {
           "date": "20260918",
@@ -42216,6 +41939,32 @@
           "over400_pct_chg": 1.04
         },
         {
+          "date": "20261008",
+          "over1000_people": 21,
+          "over1000_pct": 30.14,
+          "over1000_shares": 78546965,
+          "over400_pct": 34.6,
+          "retail_people": 108822,
+          "retail_pct": 53.32,
+          "over1000_pct_chg": 1.35,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": -1.07,
+          "over400_pct_chg": 1.89
+        },
+        {
+          "date": "20261016",
+          "over1000_people": 21,
+          "over1000_pct": 29.72,
+          "over1000_shares": 77449407,
+          "over400_pct": 34.12,
+          "retail_people": 109529,
+          "retail_pct": 53.55,
+          "over1000_pct_chg": -0.42,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": 0.23,
+          "over400_pct_chg": -0.48
+        },
+        {
           "date": "20261022",
           "over1000_people": 21,
           "over1000_pct": 29.73,
@@ -42223,10 +41972,10 @@
           "over400_pct": 33.87,
           "retail_people": 109830,
           "retail_pct": 53.78,
-          "over1000_pct_chg": 0.94,
+          "over1000_pct_chg": 0.01,
           "over1000_people_chg": 0,
-          "retail_pct_chg": -0.61,
-          "over400_pct_chg": 1.16
+          "retail_pct_chg": 0.23,
+          "over400_pct_chg": -0.25
         },
         {
           "date": "20261030",
@@ -44030,32 +43779,6 @@
           "over400_pct_chg": 0.04
         },
         {
-          "date": "20260626",
-          "over1000_people": 84,
-          "over1000_pct": 53.72,
-          "over1000_shares": 453868552,
-          "over400_pct": 59.53,
-          "retail_people": 125328,
-          "retail_pct": 32.04,
-          "over1000_pct_chg": 0.71,
-          "over1000_people_chg": 3,
-          "retail_pct_chg": -0.58,
-          "over400_pct_chg": 0.72
-        },
-        {
-          "date": "20260703",
-          "over1000_people": 80,
-          "over1000_pct": 55.57,
-          "over1000_shares": 469558492,
-          "over400_pct": 61.91,
-          "retail_people": 118784,
-          "retail_pct": 30.11,
-          "over1000_pct_chg": 1.85,
-          "over1000_people_chg": -4,
-          "retail_pct_chg": -1.93,
-          "over400_pct_chg": 2.38
-        },
-        {
           "date": "20260709",
           "over1000_people": 86,
           "over1000_pct": 57.2,
@@ -44063,10 +43786,10 @@
           "over400_pct": 63.27,
           "retail_people": 114038,
           "retail_pct": 28.77,
-          "over1000_pct_chg": 1.63,
-          "over1000_people_chg": 6,
-          "retail_pct_chg": -1.34,
-          "over400_pct_chg": 1.36
+          "over1000_pct_chg": 4.19,
+          "over1000_people_chg": 5,
+          "retail_pct_chg": -3.85,
+          "over400_pct_chg": 4.46
         },
         {
           "date": "20260717",
@@ -47188,10 +46911,10 @@
         "over400_pct": 83.73,
         "retail_people": 82579,
         "retail_pct": 9.9,
-        "over1000_pct_chg": -0.03,
+        "over1000_pct_chg": 0.09,
         "over1000_people_chg": -2,
-        "retail_pct_chg": 0.47,
-        "over400_pct_chg": -0.29
+        "retail_pct_chg": 0.05,
+        "over400_pct_chg": 0.11
       },
       "history": [
         {
@@ -47546,6 +47269,32 @@
           "over400_pct_chg": 0.07
         },
         {
+          "date": "20261113",
+          "over1000_people": 132,
+          "over1000_pct": 78.6,
+          "over1000_shares": 1059711040,
+          "over400_pct": 83.46,
+          "retail_people": 82404,
+          "retail_pct": 9.78,
+          "over1000_pct_chg": -0.16,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": 0.35,
+          "over400_pct_chg": -0.56
+        },
+        {
+          "date": "20261120",
+          "over1000_people": 132,
+          "over1000_pct": 78.64,
+          "over1000_shares": 1060611885,
+          "over400_pct": 83.62,
+          "retail_people": 82412,
+          "retail_pct": 9.85,
+          "over1000_pct_chg": 0.04,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": 0.07,
+          "over400_pct_chg": 0.16
+        },
+        {
           "date": "20261127",
           "over1000_people": 130,
           "over1000_pct": 78.73,
@@ -47553,10 +47302,10 @@
           "over400_pct": 83.73,
           "retail_people": 82579,
           "retail_pct": 9.9,
-          "over1000_pct_chg": -0.03,
+          "over1000_pct_chg": 0.09,
           "over1000_people_chg": -2,
-          "retail_pct_chg": 0.47,
-          "over400_pct_chg": -0.29
+          "retail_pct_chg": 0.05,
+          "over400_pct_chg": 0.11
         }
       ]
     },
@@ -47836,6 +47585,32 @@
           "over400_pct_chg": 0.04
         },
         {
+          "date": "20260924",
+          "over1000_people": 137,
+          "over1000_pct": 85.14,
+          "over1000_shares": 4792115154,
+          "over400_pct": 86.89,
+          "retail_people": 102271,
+          "retail_pct": 8.66,
+          "over1000_pct_chg": -0.1,
+          "over1000_people_chg": -1,
+          "retail_pct_chg": 0.04,
+          "over400_pct_chg": -0.1
+        },
+        {
+          "date": "20261002",
+          "over1000_people": 135,
+          "over1000_pct": 85.03,
+          "over1000_shares": 4786144449,
+          "over400_pct": 86.83,
+          "retail_people": 102523,
+          "retail_pct": 8.7,
+          "over1000_pct_chg": -0.11,
+          "over1000_people_chg": -2,
+          "retail_pct_chg": 0.04,
+          "over400_pct_chg": -0.06
+        },
+        {
           "date": "20261008",
           "over1000_people": 132,
           "over1000_pct": 85.06,
@@ -47843,10 +47618,10 @@
           "over400_pct": 86.87,
           "retail_people": 102256,
           "retail_pct": 8.68,
-          "over1000_pct_chg": -0.18,
-          "over1000_people_chg": -6,
-          "retail_pct_chg": 0.06,
-          "over400_pct_chg": -0.12
+          "over1000_pct_chg": 0.03,
+          "over1000_people_chg": -3,
+          "retail_pct_chg": -0.02,
+          "over400_pct_chg": 0.04
         },
         {
           "date": "20261016",
@@ -50005,6 +49780,32 @@
           "over400_pct_chg": 0.0
         },
         {
+          "date": "20260515",
+          "over1000_people": 46,
+          "over1000_pct": 49.88,
+          "over1000_shares": 147564284,
+          "over400_pct": 59.83,
+          "retail_people": 31342,
+          "retail_pct": 27.21,
+          "over1000_pct_chg": 1.93,
+          "over1000_people_chg": 5,
+          "retail_pct_chg": -0.89,
+          "over400_pct_chg": 1.4
+        },
+        {
+          "date": "20260522",
+          "over1000_people": 46,
+          "over1000_pct": 49.68,
+          "over1000_shares": 146965458,
+          "over400_pct": 59.79,
+          "retail_people": 30778,
+          "retail_pct": 26.7,
+          "over1000_pct_chg": -0.2,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": -0.51,
+          "over400_pct_chg": -0.04
+        },
+        {
           "date": "20260529",
           "over1000_people": 47,
           "over1000_pct": 49.69,
@@ -50012,10 +49813,10 @@
           "over400_pct": 59.85,
           "retail_people": 30597,
           "retail_pct": 26.68,
-          "over1000_pct_chg": 1.74,
-          "over1000_people_chg": 6,
-          "retail_pct_chg": -1.42,
-          "over400_pct_chg": 1.42
+          "over1000_pct_chg": 0.01,
+          "over1000_people_chg": 1,
+          "retail_pct_chg": -0.02,
+          "over400_pct_chg": 0.06
         },
         {
           "date": "20260605",
@@ -50187,6 +49988,32 @@
           "over400_pct_chg": -0.17
         },
         {
+          "date": "20260904",
+          "over1000_people": 51,
+          "over1000_pct": 54.07,
+          "over1000_shares": 159940556,
+          "over400_pct": 63.03,
+          "retail_people": 27395,
+          "retail_pct": 24.05,
+          "over1000_pct_chg": -0.02,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": -0.06,
+          "over400_pct_chg": 0.2
+        },
+        {
+          "date": "20260911",
+          "over1000_people": 50,
+          "over1000_pct": 53.67,
+          "over1000_shares": 158764904,
+          "over400_pct": 62.89,
+          "retail_people": 27413,
+          "retail_pct": 24.12,
+          "over1000_pct_chg": -0.4,
+          "over1000_people_chg": -1,
+          "retail_pct_chg": 0.07,
+          "over400_pct_chg": -0.14
+        },
+        {
           "date": "20260918",
           "over1000_people": 51,
           "over1000_pct": 53.78,
@@ -50194,10 +50021,10 @@
           "over400_pct": 62.81,
           "retail_people": 27427,
           "retail_pct": 24.26,
-          "over1000_pct_chg": -0.31,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": 0.15,
-          "over400_pct_chg": -0.02
+          "over1000_pct_chg": 0.11,
+          "over1000_people_chg": 1,
+          "retail_pct_chg": 0.14,
+          "over400_pct_chg": -0.08
         },
         {
           "date": "20260924",
@@ -50910,6 +50737,32 @@
           "over400_pct_chg": -0.1
         },
         {
+          "date": "20260731",
+          "over1000_people": 50,
+          "over1000_pct": 74.78,
+          "over1000_shares": 267694174,
+          "over400_pct": 80.5,
+          "retail_people": 9206,
+          "retail_pct": 9.26,
+          "over1000_pct_chg": -0.62,
+          "over1000_people_chg": -3,
+          "retail_pct_chg": -0.07,
+          "over400_pct_chg": 0.0
+        },
+        {
+          "date": "20260807",
+          "over1000_people": 51,
+          "over1000_pct": 75.42,
+          "over1000_shares": 269992205,
+          "over400_pct": 80.43,
+          "retail_people": 9237,
+          "retail_pct": 9.37,
+          "over1000_pct_chg": 0.64,
+          "over1000_people_chg": 1,
+          "retail_pct_chg": 0.11,
+          "over400_pct_chg": -0.07
+        },
+        {
           "date": "20260814",
           "over1000_people": 51,
           "over1000_pct": 75.47,
@@ -50917,10 +50770,10 @@
           "over400_pct": 80.32,
           "retail_people": 9119,
           "retail_pct": 9.23,
-          "over1000_pct_chg": 0.07,
-          "over1000_people_chg": -2,
-          "retail_pct_chg": -0.1,
-          "over400_pct_chg": -0.18
+          "over1000_pct_chg": 0.05,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": -0.14,
+          "over400_pct_chg": -0.11
         },
         {
           "date": "20260821",
@@ -52512,6 +52365,19 @@
           "over400_pct_chg": -2.34
         },
         {
+          "date": "20260731",
+          "over1000_people": 142,
+          "over1000_pct": 55.5,
+          "over1000_shares": 678744968,
+          "over400_pct": 62.34,
+          "retail_people": 240502,
+          "retail_pct": 28.68,
+          "over1000_pct_chg": -2.3,
+          "over1000_people_chg": -6,
+          "retail_pct_chg": 1.98,
+          "over400_pct_chg": -1.87
+        },
+        {
           "date": "20260807",
           "over1000_people": 145,
           "over1000_pct": 55.67,
@@ -52519,10 +52385,10 @@
           "over400_pct": 61.74,
           "retail_people": 243299,
           "retail_pct": 29.08,
-          "over1000_pct_chg": -2.13,
-          "over1000_people_chg": -3,
-          "retail_pct_chg": 2.38,
-          "over400_pct_chg": -2.47
+          "over1000_pct_chg": 0.17,
+          "over1000_people_chg": 3,
+          "retail_pct_chg": 0.4,
+          "over400_pct_chg": -0.6
         },
         {
           "date": "20260814",
@@ -53049,6 +52915,19 @@
           "over400_pct_chg": 1.49
         },
         {
+          "date": "20261016",
+          "over1000_people": 73,
+          "over1000_pct": 61.87,
+          "over1000_shares": 435949187,
+          "over400_pct": 68.38,
+          "retail_people": 130843,
+          "retail_pct": 24.97,
+          "over1000_pct_chg": -2.82,
+          "over1000_people_chg": -2,
+          "retail_pct_chg": 3.46,
+          "over400_pct_chg": -3.63
+        },
+        {
           "date": "20261022",
           "over1000_people": 69,
           "over1000_pct": 60.49,
@@ -53056,10 +52935,10 @@
           "over400_pct": 67.23,
           "retail_people": 133892,
           "retail_pct": 25.96,
-          "over1000_pct_chg": -4.2,
-          "over1000_people_chg": -6,
-          "retail_pct_chg": 4.45,
-          "over400_pct_chg": -4.78
+          "over1000_pct_chg": -1.38,
+          "over1000_people_chg": -4,
+          "retail_pct_chg": 0.99,
+          "over400_pct_chg": -1.15
         },
         {
           "date": "20261030",
@@ -54980,6 +54859,19 @@
           "over400_pct_chg": -0.38
         },
         {
+          "date": "20260828",
+          "over1000_people": 24,
+          "over1000_pct": 74.67,
+          "over1000_shares": 299277378,
+          "over400_pct": 78.45,
+          "retail_people": 23482,
+          "retail_pct": 15.07,
+          "over1000_pct_chg": -0.06,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": 0.03,
+          "over400_pct_chg": -0.05
+        },
+        {
           "date": "20260904",
           "over1000_people": 22,
           "over1000_pct": 74.32,
@@ -54987,10 +54879,10 @@
           "over400_pct": 78.41,
           "retail_people": 23534,
           "retail_pct": 15.23,
-          "over1000_pct_chg": -0.41,
+          "over1000_pct_chg": -0.35,
           "over1000_people_chg": -2,
-          "retail_pct_chg": 0.19,
-          "over400_pct_chg": -0.09
+          "retail_pct_chg": 0.16,
+          "over400_pct_chg": -0.04
         },
         {
           "date": "20260911",
@@ -55426,32 +55318,6 @@
           "over400_pct_chg": -0.12
         },
         {
-          "date": "20260924",
-          "over1000_people": 103,
-          "over1000_pct": 44.22,
-          "over1000_shares": 666255126,
-          "over400_pct": 48.63,
-          "retail_people": 197955,
-          "retail_pct": 39.5,
-          "over1000_pct_chg": 0.04,
-          "over1000_people_chg": 1,
-          "retail_pct_chg": -0.05,
-          "over400_pct_chg": -0.02
-        },
-        {
-          "date": "20261002",
-          "over1000_people": 104,
-          "over1000_pct": 44.14,
-          "over1000_shares": 664947720,
-          "over400_pct": 48.57,
-          "retail_people": 197425,
-          "retail_pct": 39.49,
-          "over1000_pct_chg": -0.08,
-          "over1000_people_chg": 1,
-          "retail_pct_chg": -0.01,
-          "over400_pct_chg": -0.06
-        },
-        {
           "date": "20261008",
           "over1000_people": 103,
           "over1000_pct": 44.16,
@@ -55459,10 +55325,10 @@
           "over400_pct": 48.62,
           "retail_people": 196570,
           "retail_pct": 39.46,
-          "over1000_pct_chg": 0.02,
-          "over1000_people_chg": -1,
-          "retail_pct_chg": -0.03,
-          "over400_pct_chg": 0.05
+          "over1000_pct_chg": -0.02,
+          "over1000_people_chg": 1,
+          "retail_pct_chg": -0.09,
+          "over400_pct_chg": -0.03
         },
         {
           "date": "20261016",
@@ -55566,10 +55432,10 @@
         "over400_pct": 33.72,
         "retail_people": 116123,
         "retail_pct": 50.22,
-        "over1000_pct_chg": -0.85,
-        "over1000_people_chg": -4,
-        "retail_pct_chg": 0.2,
-        "over400_pct_chg": -0.59
+        "over1000_pct_chg": 0.35,
+        "over1000_people_chg": 0,
+        "retail_pct_chg": -0.06,
+        "over400_pct_chg": -0.14
       },
       "history": [
         {
@@ -55924,6 +55790,32 @@
           "over400_pct_chg": -0.43
         },
         {
+          "date": "20261113",
+          "over1000_people": 41,
+          "over1000_pct": 29.64,
+          "over1000_shares": 167879754,
+          "over400_pct": 34.51,
+          "retail_people": 115938,
+          "retail_pct": 49.83,
+          "over1000_pct_chg": -0.42,
+          "over1000_people_chg": -2,
+          "retail_pct_chg": -0.19,
+          "over400_pct_chg": 0.2
+        },
+        {
+          "date": "20261120",
+          "over1000_people": 39,
+          "over1000_pct": 28.86,
+          "over1000_shares": 163458168,
+          "over400_pct": 33.86,
+          "retail_people": 116096,
+          "retail_pct": 50.28,
+          "over1000_pct_chg": -0.78,
+          "over1000_people_chg": -2,
+          "retail_pct_chg": 0.45,
+          "over400_pct_chg": -0.65
+        },
+        {
           "date": "20261127",
           "over1000_people": 39,
           "over1000_pct": 29.21,
@@ -55931,10 +55823,10 @@
           "over400_pct": 33.72,
           "retail_people": 116123,
           "retail_pct": 50.22,
-          "over1000_pct_chg": -0.85,
-          "over1000_people_chg": -4,
-          "retail_pct_chg": 0.2,
-          "over400_pct_chg": -0.59
+          "over1000_pct_chg": 0.35,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": -0.06,
+          "over400_pct_chg": -0.14
         }
       ]
     },
@@ -56045,32 +55937,6 @@
           "over400_pct_chg": -0.69
         },
         {
-          "date": "20260626",
-          "over1000_people": 49,
-          "over1000_pct": 73.65,
-          "over1000_shares": 202095246,
-          "over400_pct": 80.54,
-          "retail_people": 19548,
-          "retail_pct": 10.61,
-          "over1000_pct_chg": -0.57,
-          "over1000_people_chg": 1,
-          "retail_pct_chg": 0.58,
-          "over400_pct_chg": -0.44
-        },
-        {
-          "date": "20260703",
-          "over1000_people": 47,
-          "over1000_pct": 72.82,
-          "over1000_shares": 199809012,
-          "over400_pct": 80.16,
-          "retail_people": 19999,
-          "retail_pct": 11.08,
-          "over1000_pct_chg": -0.83,
-          "over1000_people_chg": -2,
-          "retail_pct_chg": 0.47,
-          "over400_pct_chg": -0.38
-        },
-        {
           "date": "20260709",
           "over1000_people": 50,
           "over1000_pct": 74.04,
@@ -56078,10 +55944,10 @@
           "over400_pct": 80.44,
           "retail_people": 19369,
           "retail_pct": 10.39,
-          "over1000_pct_chg": 1.22,
-          "over1000_people_chg": 3,
-          "retail_pct_chg": -0.69,
-          "over400_pct_chg": 0.28
+          "over1000_pct_chg": -0.18,
+          "over1000_people_chg": 2,
+          "retail_pct_chg": 0.36,
+          "over400_pct_chg": -0.54
         },
         {
           "date": "20260717",
@@ -56439,32 +56305,6 @@
           "over400_pct_chg": 0.82
         },
         {
-          "date": "20260618",
-          "over1000_people": 41,
-          "over1000_pct": 53.49,
-          "over1000_shares": 131966562,
-          "over400_pct": 63.34,
-          "retail_people": 29910,
-          "retail_pct": 23.34,
-          "over1000_pct_chg": -0.7,
-          "over1000_people_chg": -2,
-          "retail_pct_chg": 0.65,
-          "over400_pct_chg": -0.95
-        },
-        {
-          "date": "20260626",
-          "over1000_people": 40,
-          "over1000_pct": 51.95,
-          "over1000_shares": 128180287,
-          "over400_pct": 61.94,
-          "retail_people": 30207,
-          "retail_pct": 23.93,
-          "over1000_pct_chg": -1.54,
-          "over1000_people_chg": -1,
-          "retail_pct_chg": 0.59,
-          "over400_pct_chg": -1.4
-        },
-        {
           "date": "20260703",
           "over1000_people": 40,
           "over1000_pct": 51.71,
@@ -56472,10 +56312,10 @@
           "over400_pct": 61.52,
           "retail_people": 30680,
           "retail_pct": 24.48,
-          "over1000_pct_chg": -0.24,
-          "over1000_people_chg": 0,
-          "retail_pct_chg": 0.55,
-          "over400_pct_chg": -0.42
+          "over1000_pct_chg": -2.48,
+          "over1000_people_chg": -3,
+          "retail_pct_chg": 1.79,
+          "over400_pct_chg": -2.77
         },
         {
           "date": "20260709",
@@ -57568,17 +57408,17 @@
     },
     "6282": {
       "latest": {
-        "date": "20261120",
+        "date": "20261127",
         "over1000_people": 44,
-        "over1000_pct": 34.09,
-        "over1000_shares": 291912154,
-        "over400_pct": 38.09,
-        "retail_people": 160495,
-        "retail_pct": 49.74,
-        "over1000_pct_chg": -0.69,
-        "over1000_people_chg": -5,
-        "retail_pct_chg": 0.08,
-        "over400_pct_chg": -0.12
+        "over1000_pct": 34.13,
+        "over1000_shares": 292189283,
+        "over400_pct": 38.24,
+        "retail_people": 159940,
+        "retail_pct": 49.62,
+        "over1000_pct_chg": 0.04,
+        "over1000_people_chg": 0,
+        "retail_pct_chg": -0.12,
+        "over400_pct_chg": 0.15
       },
       "history": [
         {
@@ -57957,6 +57797,19 @@
           "over1000_people_chg": -5,
           "retail_pct_chg": 0.08,
           "over400_pct_chg": -0.12
+        },
+        {
+          "date": "20261127",
+          "over1000_people": 44,
+          "over1000_pct": 34.13,
+          "over1000_shares": 292189283,
+          "over400_pct": 38.24,
+          "retail_people": 159940,
+          "retail_pct": 49.62,
+          "over1000_pct_chg": 0.04,
+          "over1000_people_chg": 0,
+          "retail_pct_chg": -0.12,
+          "over400_pct_chg": 0.15
         }
       ]
     },
@@ -58132,6 +57985,32 @@
           "over400_pct_chg": 0.3
         },
         {
+          "date": "20260731",
+          "over1000_people": 44,
+          "over1000_pct": 54.71,
+          "over1000_shares": 163845619,
+          "over400_pct": 66.7,
+          "retail_people": 103674,
+          "retail_pct": 20.91,
+          "over1000_pct_chg": 0.03,
+          "over1000_people_chg": 1,
+          "retail_pct_chg": 0.71,
+          "over400_pct_chg": -0.14
+        },
+        {
+          "date": "20260807",
+          "over1000_people": 45,
+          "over1000_pct": 55.23,
+          "over1000_shares": 165412529,
+          "over400_pct": 66.75,
+          "retail_people": 99594,
+          "retail_pct": 20.19,
+          "over1000_pct_chg": 0.52,
+          "over1000_people_chg": 1,
+          "retail_pct_chg": -0.72,
+          "over400_pct_chg": 0.05
+        },
+        {
           "date": "20260814",
           "over1000_people": 44,
           "over1000_pct": 55.06,
@@ -58139,10 +58018,10 @@
           "over400_pct": 66.9,
           "retail_people": 98814,
           "retail_pct": 20.24,
-          "over1000_pct_chg": 0.38,
-          "over1000_people_chg": 1,
-          "retail_pct_chg": 0.04,
-          "over400_pct_chg": 0.06
+          "over1000_pct_chg": -0.17,
+          "over1000_people_chg": -1,
+          "retail_pct_chg": 0.05,
+          "over400_pct_chg": 0.15
         },
         {
           "date": "20260821",
