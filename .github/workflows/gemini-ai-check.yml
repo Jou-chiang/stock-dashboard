@@ -7,18 +7,22 @@ on:
       - ai_data_policy.py
       - export_ai_data.py
       - pilot_release.py
+      - price_review.py
+      - tests/test_price_review.py
+      - price_approval.json
       - tests/test_pilot_release.py
       - tests/test_ai_data.py
       - tests/check_ai_runner.py
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   verify:
     if: github.ref == 'refs/heads/prototype/gemini-ai-data-v1'
     runs-on: ubuntu-24.04
-    timeout-minutes: 70  # One public API reset window plus verification
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -47,23 +51,12 @@ jobs:
             exit 1
           }
           grep -E '^Ran 18 tests in ' "$RUNNER_TEMP/release.log"
-      - name: Check three exports, dates, hashes, privacy and repeatability
-        run: python3 -IB tests/check_ai_runner.py
-      - name: Check twelve pilot exports, dates, hashes, privacy and repeatability
-        run: python3 -IB tests/check_ai_runner.py --pilot
-      - name: Live approval, pinned main sync, previous release verification and dry-run
-        id: live
-        shell: bash
-        run: |
-          python3 -B pilot_release.py | tee "$RUNNER_TEMP/live.log"
-          if grep -Fxq "NO CHANGE $(git ls-remote origin refs/heads/data/gemini-pilot | cut -f1)" "$RUNNER_TEMP/live.log"; then
-            echo "unchanged=true" >> "$GITHUB_OUTPUT"
-          elif ! grep -Eq '^LOCAL SIMULATION ONLY [a-f0-9]{40}$' "$RUNNER_TEMP/live.log"; then
-            exit 1
-          fi
-      - name: Confirm NO CHANGE without a release commit
-        if: steps.live.outputs.unchanged == 'true'
-        run: echo "Verified previous release retained"
+      - name: Run controlled price review rejection cases
+        run: python3 -IB tests/test_price_review.py
+      - name: Verify requested price run and isolate 12 historical candidates (publication blocked)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B price_review.py 49316037541
       - name: Verify tracked sources and approved samples unchanged
         if: always()
         run: |

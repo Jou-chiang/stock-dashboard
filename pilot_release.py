@@ -196,9 +196,12 @@ def inspect(old, doc, today):
     return q
 
 
-def prepare(root, previous, today, engine):
+def prepare(root, previous, today, engine, *, review=None):
     prior = verify(previous, REPORT_SHA)
-    for name, expected in SOURCES.items():
+    pins = SOURCES if review is None else review["sources"]
+    require(set(pins) == set(SOURCES) and all(pins[k] == v for k, v in SOURCES.items()
+                                             if k != "prices.json"), "unexpected source scope")
+    for name, expected in pins.items():
         require(digest((root / name).read_bytes()) == expected, "staged input changed")
     require(re.fullmatch("[0-9a-f]{40}", engine) and prior["as_of"] <= today.isoformat()
             and prior["market_date"] is None, "version or date regression")
@@ -231,6 +234,9 @@ def prepare(root, previous, today, engine):
                   source_commit=MAIN, engine_commit=engine, previous_release=PREVIOUS,
                   snapshot_type="historical_only", freshness="unknown", limitations=LIMITS,
                   counts={k: counts[k] for k in ("PASS", "PARTIAL", "BLOCK")})
+    if review is not None:
+        report.update(source_commit=review["output"], source_review=review,
+                      publication_allowed=False)
     batch["quality"] = ai.encode(report)
     verify(batch, digest(batch["quality"]))
     return batch
@@ -301,7 +307,7 @@ if __name__ == "__main__":
             main()
         except RateLimit as limit:
             delay = max(1, int(limit.args[0] - time.time()) + 3)
-            print(f"::warning::Public API rate limited. Restarting checks in {delay}s", flush=True)
+            require(delay <= 30, "API quota exhausted, retry later")
             time.sleep(delay)
             main()
     except Exception as exc:
