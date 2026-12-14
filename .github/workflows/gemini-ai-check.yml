@@ -1,0 +1,49 @@
+name: Gemini AI read-only checks
+on:
+  push:
+    branches: [prototype/gemini-ai-data-v1]
+    paths:
+      - .github/workflows/gemini-ai-check.yml
+      - ai_data_policy.py
+      - export_ai_data.py
+      - tests/test_ai_data.py
+      - tests/check_ai_runner.py
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/prototype/gemini-ai-data-v1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify clean push revision and source files
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          test ! -e .ai_export && test ! -e .ai_pilot
+          for f in prices.json pool_scores.json history_data.csv tdcc_data.json research_theses.json stocks.json pool.json ai_data/6213.json ai_data/safe/{2330,2303}.json; do
+            git ls-files --error-unmatch -- "$f"
+            test -s "$f"
+          done
+          python3 --version
+      - name: Run 21 AI safety, dynamic and source parity tests
+        run: |
+          python3 -IB tests/test_ai_data.py -v > "$RUNNER_TEMP/tests.log" 2>&1 || {
+            grep -E '^(FAIL|ERROR): test_[a-z_]+ ' "$RUNNER_TEMP/tests.log" | cut -d' ' -f1,2
+            exit 1
+          }
+          grep -E '^Ran 21 tests in ' "$RUNNER_TEMP/tests.log"
+      - name: Check three exports, dates, hashes, privacy and repeatability
+        run: python3 -IB tests/check_ai_runner.py
+      - name: Check twelve pilot exports, dates, hashes, privacy and repeatability
+        run: python3 -IB tests/check_ai_runner.py --pilot
+      - name: Verify tracked sources and approved samples unchanged
+        if: always()
+        run: |
+          git diff --quiet HEAD --
+          test -z "$(git status --porcelain)"

@@ -277,7 +277,7 @@ class SafeExport(FixedInputs):
 
 class Dynamic(FixedInputs):
     def test_roll_forward_all_three(self):
-        export.export_safe(self.root)
+        export.export_safe(self.root, date(2026, 12, 14))
         a, b, c, d = [self.load(name) for name in ("prices.json", "pool_scores.json",
                                              "tdcc_data.json", "research_theses.json")]
         a["updated"] = "2026-12-18 14:01"
