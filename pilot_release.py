@@ -74,13 +74,15 @@ def get(url):
 def check_heads():
     refs = rev(ROOT, "ls-remote", URL, "refs/heads/main", REF)
     require(set(refs.splitlines()) == {MAIN + "\trefs/heads/main", PREVIOUS + "\t" + REF},
-            "remote changed or unapproved, restart review")
+            "approval update required for main or previous release, restart review")
     for workflow, approved in RUNS.items():
         url = f"https://api.github.com/repos/{REPO}/actions/workflows/{workflow}.yml/runs?branch=main&per_page=1"
         run = parse(get(url))["workflow_runs"][0]
-        require(run["id"] == approved and run["head_branch"] == "main"
+        require(run["id"] == approved and run["run_attempt"] == 1,
+                f"producer {workflow} approval update required (new run or attempt)")
+        require(run["head_branch"] == "main"
                 and run["status"] == "completed" and run["conclusion"] == "success",
-                "producer failed, pending or unapproved")
+                f"producer {workflow} failed or pending")
 
 
 def sync(root):

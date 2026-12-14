@@ -88,12 +88,19 @@ class Release(unittest.TestCase):
 
     def test_failed_run(self):
         refs = f"{p.MAIN}\trefs/heads/main\n{p.PREVIOUS}\t{p.REF}"
-        run = dict(id=p.RUNS["fetch_prices"], head_branch="main", status="completed",
+        run = dict(id=p.RUNS["fetch_prices"], head_branch="main", status="completed", run_attempt=1,
                    conclusion="failure")
         with patch.object(p, "rev", return_value=refs), patch.object(
                 p, "get", return_value=p.ai.encode({"workflow_runs": [run]})):
             with self.assertRaisesRegex(ValueError, "producer"):
                 p.sync(self.root)
+
+        for change in ({"id": run["id"] + 1}, {"run_attempt": 2}):
+            updated = dict(run, conclusion="success", **change)
+            with patch.object(p, "rev", return_value=refs), patch.object(
+                    p, "get", return_value=p.ai.encode({"workflow_runs": [updated]})):
+                with self.assertRaisesRegex(ValueError, "approval update required"):
+                    p.sync(self.root)
 
     def test_partial_download(self):
         with patch.object(p, "check_heads"), patch.object(p, "get", side_effect=[

@@ -6,6 +6,8 @@ on:
       - .github/workflows/gemini-ai-check.yml
       - ai_data_policy.py
       - export_ai_data.py
+      - pilot_release.py
+      - tests/test_pilot_release.py
       - tests/test_ai_data.py
       - tests/check_ai_runner.py
 
@@ -38,10 +40,30 @@ jobs:
             exit 1
           }
           grep -E '^Ran 21 tests in ' "$RUNNER_TEMP/tests.log"
+      - name: Run 18 offline release gate and isolated Git tests
+        run: |
+          python3 -IB tests/test_pilot_release.py -v > "$RUNNER_TEMP/release.log" 2>&1 || {
+            grep -E '^(FAIL|ERROR): test_[a-z_]+ ' "$RUNNER_TEMP/release.log" | cut -d' ' -f1,2
+            exit 1
+          }
+          grep -E '^Ran 18 tests in ' "$RUNNER_TEMP/release.log"
       - name: Check three exports, dates, hashes, privacy and repeatability
         run: python3 -IB tests/check_ai_runner.py
       - name: Check twelve pilot exports, dates, hashes, privacy and repeatability
         run: python3 -IB tests/check_ai_runner.py --pilot
+      - name: Live approval, pinned main sync, previous release verification and dry-run
+        id: live
+        shell: bash
+        run: |
+          python3 -B pilot_release.py | tee "$RUNNER_TEMP/live.log"
+          if grep -Fxq "NO CHANGE $(git ls-remote origin refs/heads/data/gemini-pilot | cut -f1)" "$RUNNER_TEMP/live.log"; then
+            echo "unchanged=true" >> "$GITHUB_OUTPUT"
+          elif ! grep -Eq '^LOCAL SIMULATION ONLY [a-f0-9]{40}$' "$RUNNER_TEMP/live.log"; then
+            exit 1
+          fi
+      - name: Confirm NO CHANGE without a release commit
+        if: steps.live.outputs.unchanged == 'true'
+        run: echo "Verified previous release retained"
       - name: Verify tracked sources and approved samples unchanged
         if: always()
         run: |
