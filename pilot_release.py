@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
+import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -66,11 +67,20 @@ def rev(root, *args, raw=None):
     return git(root, *args, raw=raw).decode().strip()
 
 
+class RateLimit(Exception):
+    """GitHub primary rate limit with an explicit retry time."""
+
+
 def get(url):
     service = "GitHub API" if url.startswith("https://api.github.com/") else "GitHub Raw"
     try:
         response = urlopen(Request(url, headers={"User-Agent": "stock-dashboard-pilot"}), timeout=45)
     except HTTPError as exc:
+        if (service == "GitHub API" and exc.code in (403, 429)
+                and exc.headers.get("X-RateLimit-Remaining") == "0"):
+            reset = int(exc.headers.get("X-RateLimit-Reset", "0"))
+            if 0 < reset - time.time() <= 3600:
+                raise RateLimit(reset) from None
         limit = " rate limited" if exc.headers.get("X-RateLimit-Remaining") == "0" else ""
         raise ValueError(f"BLOCK {service} HTTP {exc.code}{limit}") from None
     with response:
@@ -287,7 +297,13 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        try:
+            main()
+        except RateLimit as limit:
+            delay = max(1, int(limit.args[0] - time.time()) + 3)
+            print(f"::warning::Public API rate limited. Restarting checks in {delay}s", flush=True)
+            time.sleep(delay)
+            main()
     except Exception as exc:
         # Avoid logging arbitrary upstream values.
         reason = str(exc) if str(exc).startswith("BLOCK ") else "BLOCK " + type(exc).__name__
