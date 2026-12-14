@@ -61,6 +61,12 @@ class Reader(unittest.TestCase):
         self.assertEqual(one["use"]["B"], "missing")
         self.assertIsNone(one["modules"]["B"]["data"])
 
+    def test_earlier_assessment(self):
+        data = r.read(["2330"], self.get, today=date(2026, 12, 15))
+        self.assertEqual(data["as_of"], "2026-12-14")
+        self.assertEqual(data["executed_on"], "2026-12-15")
+        self.assertNotIn(False, data["stocks"]["2330"]["current_stale"].values())
+
     def test_unsupported(self):
         self.assertFalse(r.read(["0050"], self.get)["stocks"])
         self.assertEqual(len(self.calls), 2)

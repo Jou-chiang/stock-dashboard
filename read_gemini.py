@@ -1,6 +1,7 @@
 """Read one verified release per request. Python 3.10+, standard library only."""
 import argparse
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 import sys
 from urllib.error import HTTPError
 
@@ -58,21 +59,27 @@ def policy(q):
     return use
 
 
-def read(codes, get=p.get):
+def read(codes, get=p.get, *, today=None):
+    today = today or datetime.now(ZoneInfo("Asia/Taipei")).date()
     require(codes and all(isinstance(c, str) and c in (*p.CODES, "0050") for c in codes),
             "outside reviewed universe")
     sha = resolve(get)
     base = f"https://raw.githubusercontent.com/{p.REPO}/{sha}/ai_data/"
     report = load_quality(base, get)
+    require(date.fromisoformat(report["as_of"]) <= today, "future quality")
     result = {k: report[k] for k in ("as_of", "snapshot_type", "freshness", "market_date",
                                      "limitations", "source_commit", "unsupported")}
-    result.update(release=sha, quality_url=base + "quality.json", quality_sha256=QUALITY_SHA,
+    result.update(executed_on=today.isoformat(), release=sha, quality_url=base + "quality.json", quality_sha256=QUALITY_SHA,
                   realtime_allowed=False, stocks={})
     for code in dict.fromkeys(codes):
         if code in report["unsupported"]:
             continue
         q = report["stocks"][code]
-        use = policy(q)
+        # Archive flags describe as_of only. Never promote a past assessment.
+        stale = dict(q["stale"])
+        if report["as_of"] != today.isoformat():
+            stale = {k: True if v is True else None for k, v in stale.items()}
+        use = policy(dict(q, stale=stale))
         url = base + code + ".json"
         raw = get(url)
         require(p.digest(raw) == q["sha256"], "stock fingerprint mismatch")
@@ -82,10 +89,13 @@ def read(codes, get=p.get):
         require(all(q[k] == v for k, v in expected.items()), "quality and stock disagree")
         require(doc["A"]["trading_date"] is None and doc["D"]["confirmed_valuation"] is None,
                 "unsupported interpretation")
+        now = p.ai.quality(doc, today)
+        stale = {k: True if now["stale"][k] or v else v for k, v in stale.items()}
+        use = policy(dict(q, stale=stale))
         # Only the consumer view is transformed. Its bytes are not the signed-off Raw bytes.
         if doc["A"]["data"] is not None:
             doc["A"]["data"].pop("is_realtime", None)
-        result["stocks"][code] = dict(url=url, quality=q, use=use,
+        result["stocks"][code] = dict(url=url, quality=q, current_stale=stale, use=use,
                                       modules={k: doc[k] for k in MODULES if use[k] != "blocked"})
     return result
 

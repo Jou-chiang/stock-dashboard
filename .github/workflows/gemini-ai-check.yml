@@ -10,6 +10,16 @@ on:
       - price_review.py
       - tests/test_price_review.py
       - price_approval.json
+      - read_gemini.py
+      - tests/test_read_gemini.py
+      - market_dates.py
+      - source_evidence.py
+      - release_state.py
+      - daily_release.py
+      - tests/test_market_dates.py
+      - tests/test_source_evidence.py
+      - tests/test_release_state.py
+      - tests/test_daily_release.py
       - tests/test_pilot_release.py
       - tests/test_ai_data.py
       - tests/check_ai_runner.py
@@ -53,10 +63,33 @@ jobs:
           grep -E '^Ran 18 tests in ' "$RUNNER_TEMP/release.log"
       - name: Run controlled price review rejection cases
         run: python3 -IB tests/test_price_review.py
-      - name: Verify requested price run and isolate 12 historical candidates (publication blocked)
+      # Frozen one-shot commands still require the old parent. Never run them against live HEAD.
+      - name: Frozen publication guards (local Git only)
+        env:
+          GIT_ALLOW_PROTOCOL: file
+        run: python3 -IB tests/test_publish_pilot.py
+      - name: Reader tests
+        run: python3 -IB tests/test_read_gemini.py
+      - name: Shadow core tests
+        run: PYTHONPATH=tests python3 -B -m unittest test_market_dates test_source_evidence test_release_state test_daily_release
+      - name: Live pinned reader 2330 2382 7769 and unsupported 0050
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 -B price_review.py 49316037541
+        run: python3 -B -c 'import daily_release as d; d.reader_check()'
+      - name: Read-only after-close shadow
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B daily_release.py | tee "$RUNNER_TEMP/shadow.log"
+          echo "decision=$(tail -1 "$RUNNER_TEMP/shadow.log")" >> "$GITHUB_OUTPUT"
+        id: shadow
+      - name: Confirm no semantic change
+        if: steps.shadow.outputs.decision == 'NO CHANGE'
+        run: echo "No trust rotation"
+      - name: Require separate review
+        if: steps.shadow.outputs.decision == 'NEEDS_APPROVAL'
+        run: echo "No write allowed"
       - name: Verify tracked sources and approved samples unchanged
         if: always()
         run: |

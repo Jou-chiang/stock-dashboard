@@ -77,3 +77,14 @@ B 未完成時等待，已失敗時停止。若上游證明合法沿用舊 B，�
 2. 另審正式 fetch_prices.py 的時間戳旁檔、fetch_tdcc.py 的失敗狀態、兩份來源 Workflow 的路徑及簽署步驟。先以影子模式比對來源，觀察休市、延遲及週資料，不改 ABCD 或策略。
 3. 再審測試分支的新批次驗證器、可信版本輪替與獨立驗收紀錄。以故障注入測試重播、回退、跨版本、併發及權限不足。先進行真人核准的單批演練。
 4. 最後獨立審核分支保護、發布身分和預設分支的新盤後 Workflow。GitHub 的 schedule / workflow_run 需要 Workflow 在預設分支。只有連續唯讀演練通過、來源可驗證及回復演練完成後才開放寫入。
+
+## 第十七階段唯讀操作
+
+在程式分支執行 `python3 -B daily_release.py`。程式只使用 GET、Git 本機讀取與暫存目錄，沒有 push、簽署、排程或信任紀錄寫入入口。讀取器另以 `python3 -B -c 'import daily_release as d; d.reader_check()'` 驗證。既有一次性程式的舊前版限制保持生效，Workflow 將歷史測試和目前 shadow 分開。
+
+- read_gemini 的 as_of 與 quality.stale 是發布當日評估，executed_on 與 current_stale 才是本次請求。跨日若不能證實新鮮，舊 false 轉為 null，過期轉 true。讀取端不應把 null 當 false。
+- source_evidence 在既有來源重播時重算 receipt，對照兩個上游 Run 與七份資料。新來源只處理已驗收來源的單一直接子版本，允許價格或評分、日 K、集保組的變更。多次更新、伴隨未核准 CSV、重跑、缺證、重排或指紋衝突一律 BLOCK，需逐筆建立審核鏈。Git 作者與執行時間僅為一致性證據。trusted_signature 固定為 false，沒有任何自動核准路徑。
+- release_state 先讀 GitHub ref、Commit、Tree 及全套 Raw，驗收後才比較候選。NO CHANGE 表示已驗收來源重播且資料及限制不變。NEEDS_APPROVAL 表示可審查的變化，仍禁止寫入。BLOCK 非零退出、沒有候選交付。verify_rotation 僅對外部指定的候選進行遠端回讀與前後版本核對，即使驗證通過也只返回證據，不寫信任紀錄。
+- market_dates.verify 接受單一市場、單一代號經正規化的證據。交易所報表須事先確認市場、代號、收盤及交易狀態。確認日曆須連續涵蓋所有介入日期。confirmed_close 僅代表模擬或上游已核對的收盤紀錄，不能代表即時行情。probe 只確認官方端點連通性與 Date 欄位形狀，未接入交易所日曆、最後成交時間及價格比對，因此實際模式不提升市場時效。
+
+Gem 最小接入方式是由本機工具執行 read_gemini.py，將本次完整輸出提供給 Gem。若需按需查詢，另審一個具身分驗證及代號白名單的唯讀 HTTPS 介面，後端每次請求僅呼叫一次 read(codes)，無任意 URL、憑證轉送或寫入端點。Gem 若不支援自訂工具，須由外部 Gemini API 應用呼叫此介面，再將結果送入模型。沒有部署服務或變更 Gem。
