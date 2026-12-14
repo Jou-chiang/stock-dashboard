@@ -1,52 +1,28 @@
-"""Local prototype only. Research text is exported WITHOUT publication redaction.
+"""Offline export for three symbols. Only .ai_export/public is candidate data.
 
-Do not connect this script to GitHub Actions or publish its output automatically.
-Run only in an isolated local copy. It writes ai_data/{code}.json, including 6213.
+The sibling quality.json describes freshness separately to preserve the approved
+wire format. Review it before distribution. No raw export or publishing mode.
 """
 import csv
+from datetime import datetime
 import json
-import re
 from pathlib import Path
+import tempfile
+from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parent
-CODES = ("2330", "2303", "6213")
+from ai_data_policy import APPROVED, ROOT, approved, redact, validate
+
+CODES = tuple(APPROVED)
 OHLCV = ("open", "high", "low", "close", "volume")
-# Fail closed on schema additions, including nested fields.
-PUBLIC = set("""
-id price reference is_realtime action avg_vol5 blacklisted breakout buy_days
-chg_pct code criteria d dea dealer_lots dif dist_ma20 exclude_reasons excluded
-foreign_buy_days foreign_lots inst_reversal j k low_volume ma20 ma5 ma60
-ma_divergence ma_gap metrics name net_buy_ratio pullback ret20 risk risk_checks
-risk_reasons risk_score s1 s2 s3 s4 s5 score score_version sector strategies
-strategy trust5_lots trust_buy_days trust_intensity trust_lots turnover20_wan
-updated vol_ratio volume latest history date over1000_people over1000_pct
-over1000_shares over400_pct retail_people retail_pct over1000_pct_chg
-over1000_people_chg retail_pct_chg over400_pct_chg 2026_eps_range as_of base
-bear broker broker_reports bull catalysts category consensus_forecast event_flags
-last_report_note note overall_bias publisher rating report_date source_url sources
-status stock_name target_pe_range target_price thesis_points title url
-verification_status verified_at open high low close
-""".split())
 
 
-def check_public(value):
-    if isinstance(value, dict):
-        if value.keys() - PUBLIC:
-            raise ValueError("Unreviewed input fields")
-        for item in value.values():
-            check_public(item)
-    elif isinstance(value, list):
-        for item in value:
-            check_public(item)
-    elif isinstance(value, str) and re.search(
-        r"token|api[_ -]?key|password|secret|bearer |private key|持股數量|持股成本|現金餘額|憑證",
-        value, re.I
-    ):
-        raise ValueError("Review potentially private text")
+def unique(pairs):
+    if len(dict(pairs)) != len(pairs):
+        raise ValueError("Duplicate source key")
+    return dict(pairs)
 
 
 def module(source, updated, trading_date, data, **extra):
-    check_public([updated, trading_date, data, *extra.values()])
     block = dict(source=source, updated=updated, trading_date=trading_date,
                  data=data, **extra)
     block["missing"] = [key for key, value in block.items() if value is None]
@@ -64,7 +40,7 @@ def one(rows, key, code):
 
 def build(root=ROOT):
     def read(filename):
-        return json.loads((root / filename).read_text(encoding="utf-8-sig"))
+        return json.loads((root / filename).read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
 
     a, b = read("prices.json"), read("pool_scores.json")
     c, d = read("tdcc_data.json"), read("research_theses.json")
@@ -80,15 +56,33 @@ def build(root=ROOT):
         score = one(b["scores"], "code", code)
         tdcc = c["data"].get(code)
         thesis = d["theses"].get(code)
+        template = approved(code)
+        hidden, absent = redact(thesis)
+        for key, data in (("A", quote), ("B", score), ("C", tdcc), ("D", thesis),
+                          ("daily", daily)):
+            validate(data, template[key]["data"], key + ".data")
+        for key, stamp in (("A", a.get("updated")), ("C", c.get("last_updated")),
+                           ("D", d.get("last_updated"))):
+            validate(stamp, template[key]["updated"], key + ".updated")
+        validate(b.get("price_basis"), template["B"]["price_basis"], "B.price_basis")
+        if len(daily) != 120 or len({bar["date"] for bar in daily}) != 120:
+            raise ValueError("Expected 120 distinct daily bars")
+        if any(value is None for bar in daily for value in bar.values()):
+            raise ValueError("Incomplete daily bar")
         daily.sort(key=lambda row: row["date"])
-        last = daily[-1] if daily else {}
+        if tdcc is not None:
+            weekly = tdcc["history"]
+            dates = [row["date"] for row in weekly]
+            if (not dates or None in dates or dates != sorted(set(dates))
+                    or tdcc["latest"] != weekly[-1]):
+                raise ValueError("Inconsistent TDCC history")
+        last = daily[-1]
         # fetch_pool_scores.py takes the last CSV close and rounded volume.
-        aligned = (score and last.get("close") is not None
-                   and last.get("volume") is not None
+        aligned = (score and score.get("updated")
                    and score["price"] == last["close"]
                    and score["volume"] == round(last["volume"])
                    and last["date"] <= score["updated"])
-        yield {
+        doc = {
             "code": code,
             "A": module("prices.json", a.get("updated"), None, quote,
                         timezone=None),
@@ -109,14 +103,84 @@ def build(root=ROOT):
                         forecast_as_of=((thesis or {}).get("consensus_forecast") or {}).get("as_of"),
                         confirmed_valuation=None, usage="僅供研究，禁止作為已確認估值或即時行情"),
         }
+        if hidden or absent:
+            block = doc["D"]
+            missing = [k for k in block.pop("missing") if k not in hidden]
+            block["redacted"] = hidden
+            block["missing"] = missing + [k for k in absent if k not in missing]
+        yield doc
+
+
+def quality(doc, as_of, market_date=None):
+    """Unknown freshness stays null without a trusted market date or source date."""
+    def age(stamp):
+        if not stamp:
+            return None
+        fmt = "%Y%m%d" if len(stamp) == 8 else "%Y-%m-%d"
+        return (as_of - datetime.strptime(stamp[:10], fmt).date()).days
+
+    def stale(stamp, limit):
+        days = age(stamp)
+        return days > limit if days is not None and days >= 0 and limit is not None else None
+
+    limit = (as_of - market_date).days if market_date else None
+    if limit is not None and limit < 0:
+        raise ValueError("Future market date")
+    thesis = doc["D"]["data"] or {}
+    observations = {
+        "A": (doc["A"]["updated"] if doc["A"]["data"] else None, limit),
+        "daily": (doc["daily"]["trading_date"], limit),
+        "B": (doc["B"]["trading_date"], limit),
+        "C": (doc["C"]["observation_date"], 8),
+        "D": (thesis.get("verified_at"), 60),
+    }
+    return {
+        "future_dates": [k for k, (v, _) in observations.items() if v and age(v) < 0],
+        "missing": {key: doc[key]["missing"] for key in observations},
+        "calendar_age_days": {k: age(v) for k, (v, _) in observations.items()},
+        "stale": {k: stale(v, n) for k, (v, n) in observations.items()},
+        "forecast_age_days": age(doc["D"]["forecast_as_of"]),
+        "research_status": thesis.get("status"),
+        "weekly_count": len((doc["C"]["data"] or {}).get("history", [])),
+    }
+
+
+def encode(value):
+    return (json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+            + "\n").encode()
+
+
+def export_safe(root=ROOT, as_of=None, market_date=None):
+    as_of = as_of or datetime.now(ZoneInfo("Asia/Taipei")).date()
+    docs = list(build(root))
+    report = {"as_of": as_of.isoformat(),
+              "market_date": market_date.isoformat() if market_date else None,
+              "stocks": {d["code"]: quality(d, as_of, market_date) for d in docs}}
+    files = {d["code"] + ".json": encode(d) for d in docs}
+    base = root / ".ai_export"
+    public = base / "public"
+    for folder in (base, public):
+        if folder.is_symlink():
+            raise ValueError("Refusing redirected output directory")
+        folder.mkdir(exist_ok=True)
+    # Validate the whole batch before writing. Replace files, never follow file links.
+    with tempfile.TemporaryDirectory(dir=base) as tmp:
+        stage = Path(tmp)
+        for name, raw in files.items():
+            (stage / name).write_bytes(raw)
+        (stage / "quality.json").write_bytes(encode(report))
+        for name in files:
+            (stage / name).replace(public / name)
+        (stage / "quality.json").replace(base / "quality.json")
+    return report
 
 
 if __name__ == "__main__":
-    output = ROOT / "ai_data"
-    files = {doc["code"]: json.dumps(doc, ensure_ascii=False, allow_nan=False,
-                                    separators=(",", ":")) for doc in build()}
-    output.mkdir(exist_ok=True)
-    for code, body in files.items():
-        path = output / (code + ".json")
-        path.write_text(body + "\n", encoding="utf-8")
-        print(path.name, path.stat().st_size)
+    import argparse
+    from datetime import date
+
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--market-date", type=date.fromisoformat,
+                     help="Latest confirmed trading session YYYY-MM-DD")
+    args = cli.parse_args()
+    print(json.dumps(export_safe(market_date=args.market_date), ensure_ascii=False))
