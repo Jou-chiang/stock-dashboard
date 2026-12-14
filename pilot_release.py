@@ -12,7 +12,8 @@ from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
-from urllib.request import urlopen
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 import export_ai_data as ai
@@ -66,7 +67,13 @@ def rev(root, *args, raw=None):
 
 
 def get(url):
-    with urlopen(url, timeout=45) as response:
+    service = "GitHub API" if url.startswith("https://api.github.com/") else "GitHub Raw"
+    try:
+        response = urlopen(Request(url, headers={"User-Agent": "stock-dashboard-pilot"}), timeout=45)
+    except HTTPError as exc:
+        limit = " rate limited" if exc.headers.get("X-RateLimit-Remaining") == "0" else ""
+        raise ValueError(f"BLOCK {service} HTTP {exc.code}{limit}") from None
+    with response:
         require(response.status == 200 and response.url == url, "unexpected HTTP response")
         return response.read()
 
@@ -284,4 +291,7 @@ if __name__ == "__main__":
     except Exception as exc:
         # Avoid logging arbitrary upstream values.
         reason = str(exc) if str(exc).startswith("BLOCK ") else "BLOCK " + type(exc).__name__
+        if isinstance(exc, subprocess.CalledProcessError):
+            reason = f"BLOCK Git {exc.cmd[3]} exit {exc.returncode}"
+        print("::error::" + reason)
         raise SystemExit(reason) from None
