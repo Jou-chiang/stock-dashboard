@@ -1,8 +1,9 @@
-"""Phase 8: only the three reviewed schemas, with per-path text approval."""
+"""Closed schemas for the three fixtures and explicitly reviewed offline pilot."""
 from datetime import datetime
 from hashlib import sha256
 import json
 import math
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -11,6 +12,33 @@ APPROVED = {
     "2303": ("safe/2303.json", "e5940a3ac7748b0a4cbc9168245da060ff7820c360633e5c475ddac27e335372"),
     "6213": ("6213.json", "4141a44e76e84b0943ce3a5dff965dbcbae2aa09da5d72670f39ea7d2313e6bd"),
 }
+# Reviewed subset of stocks.json and pool.json. No portfolio-derived symbols.
+# Values describe allowable identity, sector and research shape, never data defaults.
+PILOT = {
+    "2317": ("鴻海", "其他電子", "2330"),
+    "2881": ("富邦金", "金融保險", "2330"),
+    "1216": ("統一", "食品", "6213"),
+    "2382": ("廣達", "電腦週邊", "6213"),
+    "1477": ("聚陽", "紡織", "6213"),
+    "1101": ("台泥", "水泥", "6213"),
+    "7769": ("鴻勁", None, "6213"),
+    "2456": ("奇力新", "被動元件", "6213"),
+    "2888": ("新光金", "金融保險", "6213"),
+}
+
+
+def schema(code):
+    if code in APPROVED:
+        return approved(code)
+    name, sector, shape = PILOT[code]
+    template = approved(shape)
+    template["A"]["data"]["id"] = code
+    template["B"]["data"].update(code=code, name=name, sector=sector)
+    if template["D"]["data"]:
+        template["D"]["data"]["stock_name"] = name
+    return template
+
+
 # All other strings, including URLs, must match the reviewed value at that path.
 DATES = {
     "A.updated": "%Y-%m-%d %H:%M",
@@ -47,9 +75,55 @@ def parse_date(value, fmt):
     return parsed.date()
 
 
+# Explicit vocabulary from screener_v2.py. Never accept arbitrary strategy prose.
+TAGS = {"breakout", "pullback", "compression", "accumulation", "weakening"}
+ENUMS = {
+    "B.data.strategy": TAGS | {"watch", "excluded", "reversal"},
+    "B.data.risk": {"low", "mid", "high"},
+    "B.data.metrics.inst_reversal": {"strong", "warn", "notice"},
+}
+ACTIONS = {
+    "低檔反轉觀察：K 上穿 D、DIF 回升，等站回月線再評估",
+    "法人轉弱，持有者檢查停利／停損，空手勿進", "高分高風險：禁止直接追價，等回測",
+    "分數佳但乖離偏高，分批或等拉回", "可列入研究進場", "觀察名單", "排除／僅追蹤", "觀察",
+}
+REASONS = {
+    "B.data.exclude_reasons": (
+        "空頭趨勢：跌破月線/季線且DIF<0", "流動性不足：20日均成交金額 [0-9]{1,4} 萬 < 2000 萬"),
+    "B.data.risk_reasons": (
+        r"高乖離：距MA20 \+[0-9]{1,4}\.[0-9]%（等回測，勿追）",
+        r"乖離偏高：距MA20 \+[0-9]{1,4}\.[0-9]%", r"20日漲幅 \+[0-9]{1,4}%，追價風險",
+        "爆量長上影", "流動性偏低：均成交金額 [0-9]{1,5} 萬",
+        "🔴 法人轉弱警報：投信連賣3日＋外資同步賣＋跌破MA20",
+        "🟠 投信連買[0-9]{1,3}日後連賣[0-9]{1,3}日", "🟡 投信連買[0-9]{1,3}日後今日轉賣"),
+}
+
+
+def validate_signal(path, value):
+    if path in ENUMS:
+        ok = isinstance(value, str) and value in ENUMS[path]
+    elif path == "B.data.strategies":
+        ok = isinstance(value, list) and all(isinstance(v, str) and v in TAGS for v in value)
+    elif path in REASONS:
+        ok = isinstance(value, list) and all(
+            isinstance(v, str) and any(re.fullmatch(rule, v) for rule in REASONS[path])
+            for v in value)
+    elif path == "B.data.action":
+        ok = isinstance(value, str) and value in ACTIONS
+        if isinstance(value, str) and value.startswith("不進主選股池："):
+            ok = validate_signal("B.data.exclude_reasons", value.split("：", 1)[1].split("；"))
+    else:
+        return False
+    if not ok:
+        raise ValueError("Unapproved signal at " + path)
+    return True
+
+
 def validate(value, template, path):
     """The pinned sample is a closed schema. Only numeric/boolean values and dates vary."""
     if value is None:
+        return
+    if validate_signal(path, value):
         return
     if path in DATES:
         parse_date(value, DATES[path])
