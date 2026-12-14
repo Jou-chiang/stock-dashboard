@@ -28,7 +28,7 @@ class Review(unittest.TestCase):
         receipt, status = r.decision(evidence, None)
         self.assertEqual(status, "pending_manual_review")
         approval = dict(receipt_sha256=receipt)
-        self.assertEqual(r.decision(evidence, approval)[1], "manually_reviewed")
+        self.assertEqual(r.decision(evidence, approval)[1], "receipt_match_only")
         with self.assertRaises(ValueError):
             r.decision(dict(evidence, run=42), approval)
 

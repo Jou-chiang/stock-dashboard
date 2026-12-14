@@ -150,7 +150,7 @@ def decision(review, approval):
     if approval is None:
         return receipt, "pending_manual_review"
     require(approval == {"receipt_sha256": receipt}, "manual approval mismatch")
-    return receipt, "manually_reviewed"
+    return receipt, "receipt_match_only"
 
 
 def main(requested):
