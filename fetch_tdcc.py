@@ -114,6 +114,29 @@ def fetch_stock_tdcc_history(code, dates):
 
     return code, history
 
+def intact_window(previous, incoming, target_dates, target_codes):
+    """Reject partial downloads before opening the last successful file for writing."""
+    if not incoming or not target_dates or target_dates != sorted(set(target_dates), reverse=True):
+        return False
+    if target_dates[0] < previous["last_updated"]:
+        return False
+    old = previous["data"]
+    required = set(old).intersection(target_codes)
+    if not required.issubset(incoming):
+        return False
+    for code, entry in incoming.items():
+        history = entry["history"]
+        dates = [r["date"] for r in history]
+        prior = old.get(code, {}).get("history", [])
+        if (not dates or dates != sorted(set(dates)) or entry["latest"] != history[-1]
+                or dates[-1] != target_dates[0] or len(history) < len(prior)
+                or not set(dates).issubset(target_dates)):
+            return False
+        if any(r["date"] >= target_dates[-1] and r["date"] not in dates for r in prior):
+            return False
+    return True
+
+
 def fetch_tdcc():
     print("開始從 TDCC 官方網站獲取歷史週集保戶股權分散表...")
     avail_dates = get_available_dates()
@@ -148,6 +171,13 @@ def fetch_tdcc():
                     "latest": history[-1],
                     "history": history
                 }
+
+    if os.path.exists(OUTPUT_FILE):
+        with open(OUTPUT_FILE, encoding="utf-8") as f:
+            previous = json.load(f)
+        if not intact_window(previous, tdcc_map, target_dates, target_codes):
+            print("::warning::TDCC 歷史縮減、錯期或缺檔，保留整批前版與原始觀測日期")
+            return
 
     output_data = {
         "last_updated": target_dates[0],
