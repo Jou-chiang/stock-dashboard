@@ -94,10 +94,12 @@ base_now = datetime.now()
 v_60d = (base_now - timedelta(days=60)).strftime("%Y-%m-%d")
 v_61d = (base_now - timedelta(days=61)).strftime("%Y-%m-%d")
 
+verified_eps = {"2026_eps_range": [5, 8], "source_url": "https://example.org/eps",
+                "verification_status": "verified", "as_of": v_60d}
 theses_freshness = {
     "theses": {
-        "STK_60D": {"status": "verified", "verified_at": v_60d, "event_flags": []},
-        "STK_61D": {"status": "verified", "verified_at": v_61d, "event_flags": []}
+        "STK_60D": {"status": "verified", "verified_at": v_60d, "consensus_forecast": verified_eps, "event_flags": []},
+        "STK_61D": {"status": "verified", "verified_at": v_61d, "consensus_forecast": verified_eps, "event_flags": []}
     }
 }
 eff_60, _, _, _ = evaluate_thesis("STK_60D", theses_freshness)
@@ -112,11 +114,11 @@ print("\n[CHECK 4] D 板研報 severity: minor (不觸發) vs major (觸發)")
 theses_sev = {
     "theses": {
         "STK_MINOR": {
-            "status": "verified", "verified_at": v_60d,
+            "status": "verified", "verified_at": v_60d, "consensus_forecast": verified_eps,
             "event_flags": [{"type": "常規變動", "severity": "minor", "resolved": False}]
         },
         "STK_MAJOR": {
-            "status": "verified", "verified_at": v_60d,
+            "status": "verified", "verified_at": v_60d, "consensus_forecast": verified_eps,
             "event_flags": [{"type": "財務質疑", "severity": "major", "resolved": False}]
         }
     }

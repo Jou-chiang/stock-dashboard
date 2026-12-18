@@ -13,8 +13,10 @@ import time
 import requests
 import pandas as pd
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import screener_v2
+from screener_v2 import validate_maturity
 
 # ── 設定 ────────────────────────────────────────────────
 POOL_FILE    = "pool.json"
@@ -37,16 +39,8 @@ with open(POOL_FILE, "r", encoding="utf-8") as f:
 pool_map = {s["code"]: s for s in pool}
 codes = [s["code"] for s in pool]
 
-# 持股中不在股票池的標的，以及研報 D 板 (research_theses.json) 的自選追蹤標的：自動補入更新
+# 公開資料來源僅使用股票池及研究清單
 extra_codes = []
-if os.path.exists("my_portfolio.json"):
-    with open("my_portfolio.json", "r", encoding="utf-8") as f:
-        for h in json.load(f).get("holdings", []):
-            c = str(h.get("code", "")).strip()
-            if c and c not in pool_map and c not in extra_codes:
-                extra_codes.append(c)
-                pool_map[c] = {"code": c, "name": h.get("name", c), "sector": ""}
-
 if os.path.exists("research_theses.json"):
     try:
         with open("research_theses.json", "r", encoding="utf-8") as f:
@@ -68,8 +62,17 @@ for col in ["open","high","low","close","volume"]:
 print(f"歷史資料：{len(df_hist)} 筆，{df_hist['code'].nunique()} 支")
 
 # ── 抓今日資料 ───────────────────────────────────────────
-today = datetime.today().strftime("%Y-%m-%d")
-yesterday = (datetime.today() - timedelta(days=1)).strftime("%Y-%m-%d")
+started = datetime.now(ZoneInfo("Asia/Taipei"))
+today = started.date().isoformat()
+received_close = {}
+previous = {}
+if os.path.exists(OUTPUT_FILE):
+    with open(OUTPUT_FILE, encoding="utf-8") as f:
+        for row in json.load(f)["scores"]:
+            validate_maturity(row)
+            if row["code"] in previous:
+                raise ValueError("重複前版代號")
+            previous[row["code"]] = row
 
 new_records = []
 inst_data_map = {}
@@ -114,10 +117,15 @@ for i, code in enumerate(codes + extra_codes):
                 "close":  float(row["close"]),
                 "volume": float(row["Trading_Volume"]) / 1000,
             })
+        # Only a newly returned daily bar can establish this batch's price date.
+        # The clock restricts eligibility; never label the cached last bar as today.
+        latest = max(r["date"] for r in data)
+        if started.hour >= 17 and latest == today and sum(r["date"] == latest for r in data) == 1:
+            received_close[code] = latest
         print(f"✅", end=" ")
 
     except Exception as e:
-        print(f"❌ {e}", end=" ")
+        print(f"❌ {type(e).__name__}", end=" ")
 
     # 抓法人資料
     try:
@@ -136,7 +144,7 @@ for i, code in enumerate(codes + extra_codes):
         else:
             print("")
     except Exception as e:
-        print(f"⚠️ 法人資料失敗: {e}")
+        print(f"⚠️ 法人資料失敗: {type(e).__name__}")
 
     time.sleep(SLEEP_SEC)
 
@@ -147,6 +155,10 @@ df_all = df_all.drop_duplicates(subset=["code", "date"], keep="last")
 df_all = df_all.sort_values(["code", "date"])
 
 df_all = df_all.groupby("code").tail(KEEP_DAYS)
+numeric = ["open", "high", "low", "close", "volume"]
+if (df_all[numeric].isna().any().any() or (df_all[numeric[:-1]] <= 0).any().any()
+        or (df_all["volume"] < 0).any() or df_all["date"].isna().any()):
+    raise ValueError("行情缺漏，停止覆寫")
 df_all.to_csv(HISTORY_FILE, index=False, encoding="utf-8-sig")
 print(f"\n✅ history_data.csv 更新完成：{len(df_all)} 筆")
 
@@ -188,19 +200,6 @@ def filter_inst_rows(inst_rows, keyword):
         key=lambda x: x["date"]
     )
 
-def calc_inst_buy_days(inst_rows):
-    rows = filter_inst_rows(inst_rows, "Investment_Trust")
-    if not rows:
-        rows = filter_inst_rows(inst_rows, "投信")
-    days = 0
-    for r in reversed(rows):
-        net = float(r.get("buy", 0)) - float(r.get("sell", 0))
-        if net > 0:
-            days += 1
-        else:
-            break
-    return days
-
 def calc_inst_net_buy_ratio(inst_rows, last_volume_shares):
     rows = filter_inst_rows(inst_rows, "Investment_Trust")
     if not rows:
@@ -213,35 +212,20 @@ def calc_inst_net_buy_ratio(inst_rows, last_volume_shares):
         return 0.0
     return round((net_shares / last_volume_shares) * 100, 2)
 
-def calc_foreign_buy_days(inst_rows):
-    rows = filter_inst_rows(inst_rows, "Foreign_Investor")
-    if not rows:
-        rows = filter_inst_rows(inst_rows, "外資")
-    days = 0
-    for r in reversed(rows):
-        net = float(r.get("buy", 0)) - float(r.get("sell", 0))
-        if net > 0:
-            days += 1
-        else:
-            break
-    return days
-
 def calc_inst_net_lots(inst_rows, keyword1, keyword2=""):
     rows = filter_inst_rows(inst_rows, keyword1)
     if not rows and keyword2:
         rows = filter_inst_rows(inst_rows, keyword2)
     if not rows:
-        return 0
-    last = rows[-1]
-    net_shares = float(last.get("buy", 0)) - float(last.get("sell", 0))
-    return int(round(net_shares / 1000.0))
+        return None
+    return round(sum(float(r["buy"])-float(r["sell"]) for r in rows if r["date"] == rows[-1]["date"])/1000)
 
 # ── 計算積分並輸出 ────────────────────────────────────────
 scores = []
 
 for code in codes:
     subset = df_all[df_all["code"] == code].sort_values("date")
-    if len(subset) < 10:
+    if len(subset) < 20:
         continue
 
     rows     = subset.to_dict("records")
@@ -260,28 +244,30 @@ for code in codes:
     price     = last["close"]
     chg_pct   = round((price - prev["close"]) / prev["close"] * 100, 2) if prev["close"] else 0
     ma_gap    = round(abs(ma5 - ma20) / ma20 * 100, 1) if ma5 and ma20 else 999
-    vol_ratio = round(last["volume"] / avg_vol5, 2) if avg_vol5 else 0
+    vol_ratio = round(last["volume"] / avg_vol5, 2) if avg_vol5 else None
 
-    inst_rows          = inst_data_map.get(code, [])
-    buy_days           = calc_inst_buy_days(inst_rows)
+    inst_rows          = screener_v2.aligned_flows(rows, inst_data_map.get(code, []))
     last_volume_shares = last["volume"] * 1000
     net_buy_ratio      = calc_inst_net_buy_ratio(inst_rows, last_volume_shares)
-    foreign_buy_days   = calc_foreign_buy_days(inst_rows)
 
     # 擴充：三大法人當日淨買超張數 (外資、投信、自營商)
     foreign_lots = calc_inst_net_lots(inst_rows, "Foreign_Investor", "外資")
     trust_lots   = calc_inst_net_lots(inst_rows, "Investment_Trust", "投信")
-    dealer_lots  = calc_inst_net_lots(inst_rows, "Dealer", "自營商")
+    dealer_lots  = calc_inst_net_lots([r for r in inst_rows if r["date"] == last["date"]], "Dealer", "自營商")
 
-    # 風險與治理預警（供 GPT Agent 判讀與燈號參考）
+    v2 = screener_v2.evaluate(rows, inst_rows, previous=previous.get(code),
+                              session_date=received_close.get(code))
+    buy_days = v2["metrics"]["trust_buy_days"]
+    foreign_buy_days = v2["metrics"]["foreign_buy_days"]
     risk_checks = {
-        "low_volume": avg_vol5 is not None and avg_vol5 < 500,  # 均量小於500張 (流動性風險)
-        "ma_divergence": ma_gap > 15,                          # 均線發散乖離過高
-        "blacklisted": price < ma20 and dif is not None and dif < 0 # 空頭排列否決黑名單
+        "low_volume": v2["metrics"]["turnover20_wan"] < screener_v2.MIN_TURNOVER_WARN,
+        "ma_divergence": ma_gap > 15,
+        "blacklisted": v2["excluded"],
     }
+    if not inst_rows:
+        net_buy_ratio = None
+        foreign_lots = trust_lots = dealer_lots = None
 
-    # ── Screener V2：硬性淘汰 → 5分 → 策略標籤 → 風險 ─────────
-    v2 = screener_v2.evaluate(rows, inst_rows)
     score = v2["score"]
 
     info = pool_map.get(code, {})
@@ -320,16 +306,19 @@ for code in codes:
         "excluded":         v2["excluded"],
         "exclude_reasons":  v2["exclude_reasons"],
         "metrics":          v2["metrics"],
-        "score_version":    2,
-        "updated":          today,
+        "maturity":         v2["maturity"],
+        "session_date":     v2["session_date"],
+        "score_version":    3,
+        "updated":          v2["updated"],
     })
+    validate_maturity(scores[-1])
 
 scores.sort(key=lambda x: (-x["score"], x["risk_score"]))
 
 output = {
     "updated": today,
     "total":   len(scores),
-    "score_version": 2,
+    "score_version": 3,
     "price_basis": "unadjusted",
     "scores":  scores,
 }
@@ -339,13 +328,13 @@ if os.path.exists(OUTPUT_FILE) and not os.path.exists(BACKUP_FILE):
     import shutil
     try:
         with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
-            if json.load(f).get("score_version") != 2:
+            if json.load(f).get("score_version", 1) == 1:
                 shutil.copyfile(OUTPUT_FILE, BACKUP_FILE)
     except Exception:
         pass
 
 with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-    json.dump(output, f, ensure_ascii=False, indent=2)
+    json.dump(output, f, ensure_ascii=False, allow_nan=False, indent=2)
 
 print(f"✅ pool_scores.json 輸出完成：{len(scores)} 支")
 top5 = [s for s in scores if s["score"] >= 5]

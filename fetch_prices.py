@@ -31,7 +31,7 @@ for attempt in range(1, MAX_RETRIES + 1):
         login_success = True
         break
     except Exception as e:
-        print(f"❌ 第 {attempt} 次登入失敗: {e}")
+        print(f"❌ 第 {attempt} 次登入失敗: {type(e).__name__}")
         if attempt < MAX_RETRIES:
             time.sleep(5)
 
@@ -59,7 +59,7 @@ for stock in stocks:
         else:
             print(f"⚠️ {code}: 無資料")
     except Exception as e:
-        print(f"❌ {code}: {e}")
+        print(f"❌ {code}: {type(e).__name__}")
 
 # 儲存成 prices.json（加上 is_realtime 讓儀表板顯示綠點）
 output = {

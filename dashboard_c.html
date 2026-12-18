@@ -119,6 +119,17 @@ canvas{display:block;width:100%!important;}
     </div>
   </div>
 
+  <section style="background:var(--bg2);border:1px solid var(--border2);padding:18px;margin:16px 0;border-radius:14px">
+    <label>集保與策略風控　<select id="tdcc-code" style="padding:6px 10px;border-radius:7px" onchange="showWeekly();if(currentStockCode && currentStockCode!==this.value){destroyCharts();document.getElementById('main-area').textContent='股票已切換，請重新查詢圖表';}"></select></label>
+    <div id="risk-context" style="margin-top:12px;color:var(--amber)"></div>
+    <div id="weekly" style="line-height:1.9;margin-top:12px">等待集保資料</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px;font-size:13px;line-height:1.7">
+      <div><b style="color:var(--blue)">CORE　長線</b><br>檢查財報與論點。連十日低於各日季線或高點回落 20% 時重檢。</div>
+      <div><b style="color:var(--amber)">SWING　波段</b><br>連兩日低於各日月線 2%，次日量高於前五日均量才確認破位。</div>
+      <div><b>SHORT　短線</b><br>依手填防守價、成本回落超過 8% 或持有超過十交易日檢視。缺資料暫停。</div>
+    </div>
+    <small>個人部位由私人 M1 合併核對。週資料僅描述籌碼，不能單獨推導進出場。</small>
+  </section>
   <div class="token-box" id="token-box">
     <div class="token-label">FinMind API Token</div>
     <div class="token-row">
@@ -181,6 +192,15 @@ function updateThemeBtn(t){
 initTheme();
 
 let tdccDataMap = {};
+const technical = new Map();
+async function loadTechnical(){
+  try {
+    const response=await fetch('pool_scores.json',{cache:'no-store'});
+    if(!response.ok) return;
+    const batch=await response.json();
+    for(const s of batch.scores||[]) technical.set(s.code,s);
+  } catch { /* 允許獨立查看集保 */ }
+}
 async function loadTdccData(){
   try{
     const r = await fetch('tdcc_data.json');
@@ -192,7 +212,38 @@ async function loadTdccData(){
     console.warn('loadTdccData error:', e);
   }
 }
-loadTdccData();
+function showWeekly(){
+  const code=document.getElementById('tdcc-code').value;
+  const panel=document.getElementById('weekly');
+  const s=technical.get(code);
+  const context=document.getElementById('risk-context');
+  context.textContent='B 板缺資料，暫停技術判讀';
+  if(s){
+    const blocked=s.excluded||s.risk_checks?.blacklisted;
+    const risk=blocked?'排除仍有效':s.strategy==='reversal'?'反轉僅觀察':'請核對個人防守條件';
+    const basis=s.score_version===3?'B 日 K ':'B 舊版批次（交易日未核對）';
+    context.textContent=[s.name,basis+(s.updated||'日期未知'),risk,
+      ...[['季線',s.metrics?.ma60],['月線',s.ma20],['五日線',s.ma5]].map(([name,line])=>
+        !(line>0 && s.price>0)?name+'不足':(s.price<line?'低於':s.price>line?'高於':'持平於')+name+' '+line)
+    ].join('　·　');
+  }
+  const rows=tdccDataMap[code]?.history||[];
+  const last=rows.at(-1), prev=rows.at(-2);
+  if(!prev || !last.date || !(last.date>prev.date)){
+    panel.textContent='缺少相鄰集保觀測，停止判定';return;
+  }
+  const change=(key,unit)=>{
+    if(![prev[key],last[key]].every(Number.isFinite))return '缺資料';
+    const diff=+(last[key]-prev[key]).toFixed(2);
+    return last[key]+unit+'（'+(diff>0?'+':'')+diff+(unit==='%'?' 百分點':' 人')+'）';
+  };
+  panel.textContent=prev.date+' → '+last.date+'　共 '+rows.length+' 筆觀測';
+  for(const [label,key,unit] of [['千張大戶','over1000_pct','%'],['散戶持股','retail_pct','%'],['散戶人數','retail_people','人']]){
+    const line=document.createElement('div');
+    line.textContent=label+'　'+change(key,unit);
+    panel.append(line);
+  }
+}
 
 const FM = 'https://api.finmindtrade.com/api/v4/data';
 let DAYS = 60;
@@ -375,7 +426,7 @@ const wickPlugin={
     });
   }
 };
-Chart.register(wickPlugin);
+window.Chart?.register(wickPlugin);
 
 // ── 十字線 Plugin（用 xScale 統一換算，所有圖對齊）──────
 let crosshairLabel = null; // 用日期標籤對齊，不用 index 或比例
@@ -415,7 +466,7 @@ const crosshairPlugin = {
     Object.values(charts).forEach(c => { if(c !== chart) c.draw(); });
   }
 };
-Chart.register(crosshairPlugin);
+window.Chart?.register(crosshairPlugin);
 
 // ── Chart 設定 ────────────────────────────────────────────
 function getGrid(){
@@ -488,6 +539,9 @@ async function query(sym,nameHint){
     if(f) sym = f.id;
   }
   sym = sym.toUpperCase();
+  document.getElementById('tdcc-code').value=sym;
+  showWeekly();
+  if(!window.Chart){showErr('圖表套件未載入，仍可查看集保觀測');return;}
   if(!getToken()){showErr('請先設定 FinMind Token');return;}
   clearErr();showLoading();
 
@@ -510,6 +564,8 @@ async function query(sym,nameHint){
     const allO=sorted.map(r=>+r.open),allH=sorted.map(r=>+r.max),
           allL=sorted.map(r=>+r.min),allC=sorted.map(r=>+r.close);
 
+    if(sorted.length<2 || sorted.some(r=>!['open','max','min','close'].every(k=>Number(r[k])>0) ||
+      r.Trading_Volume==null || !(Number(r.Trading_Volume)>=0))) throw Error('價量不完整，停止判讀');
     const kdj=calcKDJ(allH,allL,allC);
     const macd=calcMACD(allC);
     const ma5=calcMA(allC,5),ma20=calcMA(allC,20),ma60=calcMA(allC,60);
@@ -540,22 +596,23 @@ async function query(sym,nameHint){
     // 法人
     const instByDate={};
     for(const r of instData){
-      if(!instByDate[r.date]) instByDate[r.date]={foreign:0,trust:0,dealer:0};
+      if(r.buy==null || r.sell==null) continue;
+      if(!instByDate[r.date]) instByDate[r.date]={};
       const net=(+r.buy - +r.sell)/1000,n=r.name||'';
-      if(n.includes('Foreign_Investor')||n.includes('外資')) instByDate[r.date].foreign+=net;
-      else if(n.includes('Investment_Trust')||n.includes('投信')) instByDate[r.date].trust+=net;
-      else if(n.includes('Dealer')||n.includes('自營')) instByDate[r.date].dealer+=net;
+      if(n.includes('Foreign_Investor')||n.includes('外資')) instByDate[r.date].foreign=(instByDate[r.date].foreign??0)+net;
+      else if(n.includes('Investment_Trust')||n.includes('投信')) instByDate[r.date].trust=(instByDate[r.date].trust??0)+net;
+      else if(n.includes('Dealer')||n.includes('自營')) instByDate[r.date].dealer=(instByDate[r.date].dealer??0)+net;
     }
     const instDates=display.map(r=>r.date);
-    const foreignNet=instDates.map(d=>instByDate[d]?Math.round(instByDate[d].foreign):null);
-    const trustNet=instDates.map(d=>instByDate[d]?Math.round(instByDate[d].trust):null);
-    const dealerNet=instDates.map(d=>instByDate[d]?Math.round(instByDate[d].dealer):null);
+    const foreignNet=instDates.map(d=>Number.isFinite(instByDate[d]?.foreign)?Math.round(instByDate[d].foreign):null);
+    const trustNet=instDates.map(d=>Number.isFinite(instByDate[d]?.trust)?Math.round(instByDate[d].trust):null);
+    const dealerNet=instDates.map(d=>Number.isFinite(instByDate[d]?.dealer)?Math.round(instByDate[d].dealer):null);
 
-    // 累計買賣超（null 視為 0 計算，但顯示為 null 的天跳過）
+    // 缺口後的區間累計與成本不可確定
     function calcCumulative(arr){
       let sum=0;
       return arr.map(v=>{
-        if(v===null) return null;
+        if(v===null || sum===null) {sum=null;return null;}
         sum+=v;
         return sum;
       });
@@ -580,15 +637,19 @@ async function query(sym,nameHint){
         if(totalShares < 0) { totalShares = 0; totalCost = 0; }
       }
     });
-    const foreignVWAP = totalShares > 0 ? (totalCost / totalShares).toFixed(2) : null;
+    const foreignVWAP = totalShares > 0 && !foreignNet.includes(null) ? (totalCost / totalShares).toFixed(2) : null;
 
     const last=display[display.length-1],prev=display[display.length-2]||last;
     const chgPct=((+last.close - +prev.close)/+prev.close*100).toFixed(2);
     const chgClass=chgPct>0?'up':chgPct<0?'dn':'flat';
     const recentDates=instDates.slice(-5);
-    let sumF=0,sumT=0,sumD=0;
-    recentDates.forEach(d=>{if(instByDate[d]){sumF+=instByDate[d].foreign;sumT+=instByDate[d].trust;sumD+=instByDate[d].dealer;}});
-    const sumTotal=sumF+sumT+sumD;
+    const sums=['foreign','trust','dealer'].map(k=>{
+      const v=recentDates.map(d=>instByDate[d]?.[k]);
+      return v.length===5 && v.every(Number.isFinite)?v.reduce((a,b)=>a+b):null;
+    });
+    const [sumF,sumT,sumD]=sums;
+    const sumTotal=sums.every(Number.isFinite)?sumF+sumT+sumD:null;
+    const lots=n=>n==null?'資料不足':(n>0?'+':'')+Math.round(n).toLocaleString()+' 張';
 
     const priceMin=Math.min(...lows)*0.994,priceMax=Math.max(...highs)*1.008;
 
@@ -598,17 +659,17 @@ async function query(sym,nameHint){
     let tdccSummaryHtml = '';
     if(tdccLatest){
       const pChg = tdccLatest.over1000_pct_chg;
-      const pChgStr = pChg > 0 ? `+${pChg}%` : `${pChg}%`;
+      const pChgStr = !Number.isFinite(pChg)? "缺資料" : (pChg>0?"+":"")+pChg+" 百分點";
       const pChgCls = pChg > 0 ? 'pos' : pChg < 0 ? 'neg' : '';
 
       const ppChg = tdccLatest.over1000_people_chg;
-      const ppChgStr = ppChg > 0 ? `+${ppChg}人` : `${ppChg}人`;
+      const ppChgStr = !Number.isFinite(ppChg)?"缺資料":ppChg > 0 ? `+${ppChg}人` : `${ppChg}人`;
       const ppChgCls = ppChg > 0 ? 'pos' : ppChg < 0 ? 'neg' : '';
 
       tdccSummaryHtml = `
-        <div class="summary-item"><span class="summary-label">千張大戶持股</span><span class="summary-val">${tdccLatest.over1000_pct}%</span> <span class="summary-val ${pChgCls}" style="font-size:10px">(${pChgStr})</span></div>
-        <div class="summary-item"><span class="summary-label">千張大戶人數</span><span class="summary-val">${tdccLatest.over1000_people.toLocaleString()} 人</span> <span class="summary-val ${ppChgCls}" style="font-size:10px">(${ppChgStr})</span></div>
-        <div class="summary-item"><span class="summary-label">散戶持股(&lt;50張)</span><span class="summary-val">${tdccLatest.retail_pct}%</span></div>
+        <div class="summary-item"><span class="summary-label">千張大戶持股</span><span class="summary-val">${tdccLatest.over1000_pct??'—'}%</span> <span class="summary-val ${pChgCls}" style="font-size:10px">(${pChgStr})</span></div>
+        <div class="summary-item"><span class="summary-label">千張大戶人數</span><span class="summary-val">${tdccLatest.over1000_people?.toLocaleString()??'—'} 人</span> <span class="summary-val ${ppChgCls}" style="font-size:10px">(${ppChgStr})</span></div>
+        <div class="summary-item"><span class="summary-label">散戶持股(&lt;50張)</span><span class="summary-val">${tdccLatest.retail_pct??'—'}%</span></div>
       `;
     }
 
@@ -622,14 +683,15 @@ async function query(sym,nameHint){
       });
     }
 
-    let lastTdccRec = (tdccStock && tdccStock.history && tdccStock.history.length > 0) ? tdccStock.history[0] : null;
+    const observations=Object.keys(tdccByDate).sort();
+    let lastTdccRec=null, cursor=0;
     const tdccOver1000Pct = [];
     const tdccRetailPct   = [];
     const tdccOver1000Ppl = [];
 
     display.forEach(r => {
-      if(tdccByDate[r.date]) {
-        lastTdccRec = tdccByDate[r.date];
+      while(cursor<observations.length && observations[cursor]<=r.date) {
+        lastTdccRec = tdccByDate[observations[cursor++]];
       }
       if(lastTdccRec){
         tdccOver1000Pct.push(lastTdccRec.over1000_pct);
@@ -669,13 +731,13 @@ async function query(sym,nameHint){
       <span class="info-chg ${chgClass}">${chgPct>0?'+':''}${chgPct}%</span>`;
 
     // 資料基準日標記（不於前端自算客觀診斷，留待 L2 引擎統一產出）
-    const instDateStr = recentDates && recentDates.length ? recentDates[recentDates.length - 1] : '無資料';
+    const instDateStr = recentDates.filter(d=>instByDate[d]).at(-1)||'無資料';
     const tdccDateStr = tdccLatest && tdccLatest.date ? (String(tdccLatest.date).length === 8 ? `${String(tdccLatest.date).slice(0,4)}-${String(tdccLatest.date).slice(4,6)}-${String(tdccLatest.date).slice(6,8)}` : String(tdccLatest.date)) : '無資料';
 
     document.getElementById('main-area').innerHTML=`
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:10px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:11px;">
         <div style="color:var(--text2);">
-          📅 三大法人統計日：<span style="color:var(--text);font-weight:500;">${instDateStr}</span>（日更新）
+          日 K ${last.date}　｜　三大法人統計日：<span style="color:var(--text);font-weight:500;">${instDateStr}</span>（日更新）
         </div>
         <div style="color:var(--text3);background:var(--bg3);padding:3px 8px;border-radius:4px;border:1px solid var(--border2);">
           🏰 集保股權基準日：<span style="color:var(--text);font-weight:500;">${tdccDateStr}</span>（每週五公布·非即時）
@@ -683,11 +745,11 @@ async function query(sym,nameHint){
       </div>
 
       <div class="summary-row">
-        <div class="summary-item"><span class="summary-label">外資近5日</span><span class="summary-val ${sumF>=0?'pos':'neg'}">${sumF>=0?'+':''}${Math.round(sumF).toLocaleString()} 張</span></div>
-        <div class="summary-item"><span class="summary-label">投信近5日</span><span class="summary-val ${sumT>=0?'pos':'neg'}">${sumT>=0?'+':''}${Math.round(sumT).toLocaleString()} 張</span></div>
-        <div class="summary-item"><span class="summary-label">自營近5日</span><span class="summary-val ${sumD>=0?'pos':'neg'}">${sumD>=0?'+':''}${Math.round(sumD).toLocaleString()} 張</span></div>
-        <div class="summary-item"><span class="summary-label">三大合計</span><span class="summary-val ${sumTotal>=0?'pos':'neg'}">${sumTotal>=0?'+':''}${Math.round(sumTotal).toLocaleString()} 張</span></div>
-        ${foreignVWAP ? `<div class="summary-item"><span class="summary-label">外資估算成本</span><span class="summary-val" style="color:#f0a03a">≈ ${foreignVWAP}</span></div>` : ''}
+        <div class="summary-item"><span class="summary-label">外資近5日</span><span class="summary-val ${sumF==null?'':sumF>=0?'pos':'neg'}">${lots(sumF)}</span></div>
+        <div class="summary-item"><span class="summary-label">投信近5日</span><span class="summary-val ${sumT==null?'':sumT>=0?'pos':'neg'}">${lots(sumT)}</span></div>
+        <div class="summary-item"><span class="summary-label">自營近5日</span><span class="summary-val ${sumD==null?'':sumD>=0?'pos':'neg'}">${lots(sumD)}</span></div>
+        <div class="summary-item"><span class="summary-label">三大合計</span><span class="summary-val ${sumTotal==null?'':sumTotal>=0?'pos':'neg'}">${lots(sumTotal)}</span></div>
+        ${foreignVWAP ? `<div class="summary-item"><span class="summary-label">外資淨買收盤價代理值</span><span class="summary-val" style="color:#f0a03a">≈ ${foreignVWAP}</span></div>` : ''}
         ${tdccSummaryHtml}
       </div>
 
@@ -935,9 +997,13 @@ async function query(sym,nameHint){
 
 async function initPage(){
   initTokenUI();
-  await Promise.all([loadTdccData(), loadStockList()]);
+  await Promise.all([loadTdccData(), loadStockList(), loadTechnical()]);
   const p = new URLSearchParams(window.location.search);
   const qSym = p.get('code') || p.get('sym');
+  const picker=document.getElementById('tdcc-code');
+  for(const code of [...new Set([...Object.keys(tdccDataMap),...technical.keys()])].sort()) picker.add(new Option(code+' '+(technical.get(code)?.name||''),code));
+  if(tdccDataMap['2330']) picker.value='2330';
+  showWeekly();
   if(qSym){
     document.getElementById('sym').value = qSym;
     query(qSym);

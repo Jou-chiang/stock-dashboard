@@ -190,8 +190,9 @@ theses_branch = {
     "theses": {
         "TEST_VERIFIED": {
             "status": "verified",
-            "verified_at": "2026-10-01",
+            "verified_at": datetime.now().date().isoformat(), "method": "PE",
             "consensus_forecast": {
+                "verification_status": "verified", "source_url": "https://example.org/eps", "as_of": datetime.now().date().isoformat(),
                 "2026_eps_range": [10.0, 12.0],
                 "target_pe_range": [20.0, 25.0]
             },
@@ -201,6 +202,7 @@ theses_branch = {
             "status": "verified",
             "verified_at": "2026-06-01", # 超過 60 天
             "consensus_forecast": {
+                "verification_status": "verified", "source_url": "https://example.org/eps", "as_of": datetime.now().date().isoformat(),
                 "2026_eps_range": [10.0, 12.0],
                 "target_pe_range": [20.0, 25.0]
             },
@@ -208,7 +210,7 @@ theses_branch = {
         },
         "TEST_SEVERITY_DEFAULT": {
             "status": "verified",
-            "verified_at": "2026-10-01",
+            "verified_at": datetime.now().date().isoformat(), "method": "PE",
             "event_flags": [
                 {"date": "2026-10-10", "type": "法說下修", "resolved": False} # 缺少 severity
             ]

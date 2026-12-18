@@ -23,10 +23,12 @@ import sys
 import json
 import csv
 import urllib.request
+import math
 import urllib.parse
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Any, Tuple
 
+from decimal import Decimal
 from price_adapter import load_price_adapter, PriceSeries
 
 # ── 設定檔與相依檔案路徑 ───────────────────────────────────────
@@ -57,22 +59,27 @@ def fetch_finmind(dataset: str, data_id: Optional[str] = None, start_date: str =
             data = json.loads(resp.read().decode())
             return data.get("data", [])
     except Exception as e:
-        print(f"  [API WARN] Failed to fetch {dataset} ({data_id}): {e}")
+        print(f"  [API WARN] Failed to fetch {dataset} ({data_id}): {type(e).__name__}")
         return []
 
 # ── 1. 大盤環境計算 (Market Regime & Extreme Move) ─────────────
-def compute_market_regime() -> Tuple[Dict[str, Any], bool]:
+def compute_market_regime() -> Tuple[Dict[str, Any], Optional[bool]]:
     start_d = (datetime.today() - timedelta(days=120)).strftime("%Y-%m-%d")
     rows = fetch_finmind("TaiwanStockPrice", data_id="TAIEX", start_date=start_d)
-    if not rows or len(rows) < 61:
+    try:
+        valid = (rows and len(rows) >= 61 and len({r["date"] for r in rows}) == len(rows)
+                 and all(r["date"] and 0 < float(r["close"]) < math.inf for r in rows))
+    except (KeyError, ValueError, TypeError):
+        valid = False
+    if not valid:
         return {
-            "regime": "盤整",
+            "regime": "unknown",
             "close": None,
             "ma60": None,
-            "day_change_pct": 0.0,
+            "day_change_pct": None,
             "date": None,
             "data_status": "insufficient_market_data"
-        }, False
+        }, None
 
     rows.sort(key=lambda x: x["date"])
     closes = [float(r["close"]) for r in rows if r.get("close") is not None]
@@ -127,15 +134,18 @@ def compute_chip_diagnosis(
     inst_5d_net = 0.0
 
     if inst_rows:
-        inst_rows.sort(key=lambda x: x.get("date", ""))
+        inst_rows.sort(key=lambda x: x.get("date") or "")
         inst_date = inst_rows[-1].get("date")
         if latest_market_date and inst_date:
-            inst_stale = (inst_date < latest_market_date)
+            inst_stale = (inst_date != latest_market_date)
 
         inst_by_date = {}
         for r in inst_rows:
             d = r.get("date")
-            net = float(r.get("buy", 0)) - float(r.get("sell", 0))
+            if not d or r.get("buy") in ("",None) or r.get("sell") in ("",None):
+                inst_stale = True
+                continue
+            net = float(r["buy"]) - float(r["sell"])
             inst_by_date[d] = inst_by_date.get(d, 0.0) + net
         sorted_dates = sorted(inst_by_date.keys())
         last_5_dates = sorted_dates[-5:] if len(sorted_dates) >= 5 else sorted_dates
@@ -151,7 +161,7 @@ def compute_chip_diagnosis(
             tdcc_date = raw_d
         try:
             t_dt = datetime.strptime(tdcc_date, "%Y-%m-%d")
-            tdcc_stale = ((datetime.now() - t_dt).days > 8)
+            tdcc_stale = not 0 <= (datetime.now() - t_dt).days <= 8
         except ValueError:
             pass
 
@@ -159,12 +169,20 @@ def compute_chip_diagnosis(
     if not latest_tdcc or not inst_rows:
         return None, inst_date, inst_stale, tdcc_date, tdcc_stale
 
-    over1000_pct_chg = latest_tdcc.get("over1000_pct_chg", 0.0) or 0.0
-    retail_pct_chg   = latest_tdcc.get("retail_pct_chg", 0.0) or 0.0
-    retail_ppl_chg   = latest_tdcc.get("over1000_people_chg", 0) or 0
-
-    is_improving = (over1000_pct_chg > 0 and (retail_pct_chg < 0 or retail_ppl_chg < 0) and inst_5d_net > 0)
-    is_divergence = (recent_close_high and over1000_pct_chg < 0 and (retail_pct_chg > 0 or retail_ppl_chg > 0))
+    history = stock_tdcc.get("history") or []
+    if (len(history) < 2 or history[-1] != latest_tdcc or inst_stale or tdcc_stale
+            or len(last_5_dates) < 5 or not history[-2].get("date")
+            or history[-2]["date"] >= history[-1]["date"]):
+        return None, inst_date, inst_stale, tdcc_date, tdcc_stale
+    changes = []
+    for key in ("over1000_pct", "retail_pct", "retail_people"):
+        old, new = history[-2].get(key), history[-1].get(key)
+        if old is None or new is None:
+            return None, inst_date, inst_stale, tdcc_date, tdcc_stale
+        changes.append(new-old)
+    large, retail, people = changes
+    is_improving = large > 0 and (retail < 0 or people < 0) and inst_5d_net > 0
+    is_divergence = recent_close_high and large < 0 and (retail > 0 or people > 0)
 
     if is_improving:
         diag = "improving"
@@ -176,7 +194,7 @@ def compute_chip_diagnosis(
     return diag, inst_date, inst_stale, tdcc_date, tdcc_stale
 
 # ── 3. 研報狀態計算 (D Panel Thesis) ──────────────────────────
-def evaluate_thesis(code: str, theses_data: Dict) -> Tuple[str, bool, Optional[float], Dict[str, Any]]:
+def evaluate_thesis(code: str, theses_data: Dict) -> Tuple[str, Optional[bool], Optional[float], Dict[str, Any]]:
     """
     評估 D 板研究卡片：
     - bull_ceiling 僅在 verified 時暴露，草稿或過期時強制輸出 None 避免 Gem 幻覺
@@ -184,13 +202,13 @@ def evaluate_thesis(code: str, theses_data: Dict) -> Tuple[str, bool, Optional[f
     """
     item = theses_data.get("theses", {}).get(code)
     if not item:
-        return "draft", False, None, {"status": "none"}
+        return "draft", None, None, {"status": "none"}
 
     status = item.get("status", "draft")
     verified_at_str = item.get("verified_at")
-    event_flags = item.get("event_flags", [])
+    event_flags = item.get("event_flags") or []
 
-    has_open_major_event = False
+    has_open_major_event = False if event_flags else None
     for ev in event_flags:
         if not ev.get("resolved", False):
             sev = ev.get("severity", "major")
@@ -203,9 +221,16 @@ def evaluate_thesis(code: str, theses_data: Dict) -> Tuple[str, bool, Optional[f
         try:
             v_date = datetime.strptime(verified_at_str[:10], "%Y-%m-%d")
             days_diff = (datetime.now() - v_date).days
-            if days_diff <= 60 and not has_open_major_event:
+            forecast = item.get("consensus_forecast") or {}
+            source = urllib.parse.urlparse(forecast.get("source_url") or "")
+            basis = datetime.strptime(forecast.get("as_of") or "", "%Y-%m-%d")
+            eps = forecast.get("2026_eps_range")
+            if (isinstance(eps, list) and len(eps)==2 and all(type(x) in (float,int) and math.isfinite(x) for x in eps)
+                    and eps[0] <= eps[1] and 0 <= days_diff <= 60 and 0 <= (datetime.now()-basis).days <= 60
+                    and not has_open_major_event and source.scheme in ("https", "http")
+                    and source.hostname and forecast.get("verification_status") == "verified"):
                 is_verified_active = True
-        except ValueError:
+        except (ValueError, TypeError, AttributeError):
             pass
 
     if is_verified_active:
@@ -217,13 +242,14 @@ def evaluate_thesis(code: str, theses_data: Dict) -> Tuple[str, bool, Optional[f
 
     # 樂觀估值上緣：僅在 verified 狀態下暴露，草稿或過期狀態一律為 None
     bull_ceiling = None
-    if eff_status == "verified":
+    if eff_status == "verified" and item.get("method") == "PE":
         forecast = item.get("consensus_forecast", {})
         eps_range = forecast.get("2026_eps_range")
         pe_range = forecast.get("target_pe_range")
-        if eps_range and pe_range and len(eps_range) >= 2 and len(pe_range) >= 2:
-            if eps_range[1] is not None and pe_range[1] is not None:
-                bull_ceiling = round(float(eps_range[1]) * float(pe_range[1]), 2)
+        if (isinstance(pe_range, list) and len(pe_range)==2 and eps_range[0]>0
+                and all(type(x) in (int,float) and math.isfinite(x) for x in pe_range)
+                and 0 < pe_range[0] <= pe_range[1]):
+            bull_ceiling = round(float(eps_range[1]) * float(pe_range[1]), 2)
 
     return eff_status, has_open_major_event, bull_ceiling, item
 
@@ -231,11 +257,11 @@ def evaluate_thesis(code: str, theses_data: Dict) -> Tuple[str, bool, Optional[f
 def compute_stock_signals(
     item: Dict[str, Any],
     p_series: PriceSeries,
-    market_extreme: bool,
+    market_extreme: Optional[bool],
     latest_market_date: Optional[str],
     theses_data: Dict,
     tdcc_data: Dict,
-    taiex_regime: str = "盤整"
+    taiex_regime: str = "unknown"
 ) -> Tuple[Dict[str, Any], List[str]]:
     data_flags = []
     signals: Dict[str, Any] = {}
@@ -258,10 +284,15 @@ def compute_stock_signals(
     curr_p = p_series.latest_close
     signals["current_price"] = curr_p
     closes = p_series.closes
-    vols = [float(r.get("volume", 0)) for r in p_series.rows]
+    if (len(closes) != len(p_series.rows) or any(not 0 < v < math.inf for v in closes)
+            or any(not r.get("date") for r in p_series.rows)):
+        return {}, ["price_data_invalid"]
+    vols = [float(r["volume"]) if r.get("volume") not in ("", None) else None for r in p_series.rows]
 
     price_date = p_series.rows[-1]["date"]
-    price_stale = (price_date < latest_market_date) if (price_date and latest_market_date) else False
+    price_stale = (price_date != latest_market_date) if (price_date and latest_market_date) else None
+    if price_stale is None:
+        data_flags.append("market_date_unknown")
     if price_stale:
         data_flags.append("price_stale")
 
@@ -273,11 +304,12 @@ def compute_stock_signals(
     if len(closes) >= 2 and closes[-2] > 0:
         day_chg_pct = round((closes[-1] - closes[-2]) / closes[-2] * 100, 2)
     else:
-        day_chg_pct = 0.0
+        day_chg_pct = None
     signals["day_change_pct"] = day_chg_pct
 
     # 極端行情判定
-    signals["extreme_move"] = (day_chg_pct <= -7.0 or market_extreme)
+    signals["extreme_move"] = (True if market_extreme or (day_chg_pct is not None and day_chg_pct <= -7.0)
+                               else None if day_chg_pct is None or market_extreme is None else False)
 
     # 2. 除權息防呆判定 (ex_dividend_check)
     # 嚴格守則：僅在有手動設定防守價位（停損/失效/停利）時才需檢查是否失準；未設價位者不受除權息標記干擾
@@ -325,7 +357,7 @@ def compute_stock_signals(
         signals["below_ma20"] = None
         signals["below_ma60"] = None
         signals["bias_20_pct"] = None
-        signals["ma20_break_confirmed"] = False
+        signals["ma20_break_confirmed"] = None
         signals["core_deep_drawdown"] = None
         signals["trailing_stop"] = None
         signals["trailing_stop_hit"] = None
@@ -337,9 +369,9 @@ def compute_stock_signals(
 
         # ma20_break_confirmed：連 2 日收盤 < MA20 × 98%，且第二日量 > 前 5 日均量
         # 嚴格排除當日（第二日 vols[-1]）：取第二日前 5 個交易日均量（vols[-6:-1]）
-        break_confirmed = False
-        if len(closes) >= 2 and ma20 and len(vols) >= 6:
-            day1_break = closes[-2] < (ma20 * 0.98)
+        break_confirmed = None
+        if len(closes) >= 21 and ma20 and len(vols) >= 6 and all(v is not None and 0<=v<math.inf for v in vols[-6:]):
+            day1_break = closes[-2] < (sum(closes[-21:-1]) / 20 * 0.98)
             day2_break = closes[-1] < (ma20 * 0.98)
             vol_5_avg = sum(vols[-6:-1]) / 5
             vol_surge = vols[-1] > vol_5_avg
@@ -360,14 +392,15 @@ def compute_stock_signals(
 
         # core_deep_drawdown：連續 10 個交易日收盤 < MA60，或回落 20% 以上
         if st_type == "CORE":
-            below_10 = False
-            if len(closes) >= 10 and ma60:
-                below_10 = all(c < ma60 for c in closes[-10:])
+            below_10 = None
+            if len(closes) >= 69:
+                below_10 = all(closes[i] < sum(closes[i-59:i+1])/60
+                               for i in range(len(closes)-10, len(closes)))
             
             if max_since_entry and curr_p:
                 dd_pct = (curr_p - max_since_entry) / max_since_entry
                 dd_20 = (dd_pct <= -0.20)
-                signals["core_deep_drawdown"] = (below_10 or dd_20)
+                signals["core_deep_drawdown"] = (dd_20 or below_10)
             elif below_10:
                 # 即使 entry_date 為空，若客觀收盤已連續 10 日破季線，依然確定觸發
                 signals["core_deep_drawdown"] = True
@@ -425,7 +458,7 @@ def compute_stock_signals(
         else:
             signals["holding_days_over"] = None
 
-        if len(closes) >= 2 and len(vols) >= 2 and ma5:
+        if ma5 and all(v is not None and 0<=v<math.inf for v in vols[-2:]):
             if curr_p > ma5 and vols[-1] > vols[-2]:
                 mom = "bullish"
             elif curr_p < ma5:
@@ -433,12 +466,12 @@ def compute_stock_signals(
             else:
                 mom = "neutral"
         else:
-            mom = "neutral"
+            mom = None
         signals["short_momentum"] = mom
     else:
         signals["short_cost_stop_hit"] = None
         signals["holding_days_over"] = None
-        signals["short_momentum"] = "neutral"
+        signals["short_momentum"] = None
 
     # 6. D 研報關聯
     eff_status, has_open_event, bull_ceiling, thesis_raw = evaluate_thesis(code, theses_data)
@@ -476,6 +509,22 @@ def compute_stock_signals(
     return signals, data_flags
 
 # ── 5. 主程式與組合風控 (Main Pipeline) ────────────────────────
+def combined_exposure(lots, cash):
+    """Count every lot once and compare unrounded weights with policy limits."""
+    def number(value):
+        return Decimal(str(value))
+
+    values = {}
+    if cash is None or number(cash) < 0:
+        return {}, None
+    for code, qty, price in lots:
+        if not code or not qty or qty <= 0 or not price or price <= 0:
+            return {}, None
+        values[code] = values.get(code, Decimal(0)) + number(price)*number(qty)
+    total = sum(values.values()) + number(cash)
+    return ({code: value*100/total for code, value in values.items()}, total) if total > 0 else ({}, None)
+
+
 def generate_snapshot():
     print("=" * 70)
     print("開始執行 L2 確定性彙整引擎 (generate_snapshot.py)")
@@ -527,7 +576,7 @@ def generate_snapshot():
         p_series = load_price_adapter(code, base_dir=BASE_DIR, prefer_adjusted=True)
 
         signals, data_flags = compute_stock_signals(
-            h, p_series, market_extreme, taiex_date, theses_data, tdcc_data, market_meta.get("regime", "盤整")
+            h, p_series, market_extreme, taiex_date, theses_data, tdcc_data, market_meta.get("regime", "unknown")
         )
         curr_p = signals.get("current_price")
 
@@ -540,10 +589,11 @@ def generate_snapshot():
 
         if cost is None or qty is None:
             data_flags.append("cost_or_qty_missing")
+        if not curr_p or not qty or qty < 0:
+            data_flags.append("price_or_qty_missing")
             has_valid_valuation = False
         else:
-            if curr_p:
-                total_stock_value += curr_p * qty
+            total_stock_value += curr_p * qty
 
         hold_entry = {
             "code": code,
@@ -557,6 +607,7 @@ def generate_snapshot():
             "day_change_pct": signals.get("day_change_pct"),
             "pnl_pct": pnl_pct,
             "weight_pct": None,
+            "combined_weight_pct": None,
             "stop_loss_price": h.get("stop_loss_price"),
             "invalidation_price": h.get("invalidation_price"),
             "take_profit_target": h.get("take_profit_target"),
@@ -600,7 +651,7 @@ def generate_snapshot():
     print("[5/5] 計算組合風險與權重分母...")
     cash_val = pf_data.get("cash")
     cash_status = pf_data.get("cash_status", "cash_unknown")
-    if cash_val is None:
+    if cash_val is None or cash_val < 0:
         cash_status = "cash_unknown"
 
     violations = []
@@ -616,12 +667,20 @@ def generate_snapshot():
     if market_meta.get("regime") == "空頭":
         violations.append("大盤空頭警示: 加權指數處於空頭體系 (B板候選只列觀察，不給買進方案)")
 
-    if cash_status == "ok" and cash_val is not None and has_valid_valuation:
-        denom = total_stock_value + cash_val
+    if not all(h["price_date"] for h in processed_holdings) or len({h["price_date"] for h in processed_holdings}) != 1:
+        has_valid_valuation = False
+    weights, total = combined_exposure(
+        ((h["code"], h["qty"], h["current_price"]) for h in processed_holdings),
+        cash_val if cash_status == "ok" and has_valid_valuation else None)
+    if total:
+        denom = float(total)
+        for code, pct in weights.items():
+            if pct > max_single_stock:
+                violations.append(f"單檔超標: {code} 合併權重 {pct:.2f}% > {max_single_stock}%")
         cash_ratio_pct = round(cash_val / denom * 100, 1)
 
         # 1. 現金下限檢查 (10%)
-        if cash_ratio_pct < min_cash_floor:
+        if cash_val / denom * 100 < min_cash_floor:
             violations.append(f"現金水位低於下限: {cash_ratio_pct}% < {min_cash_floor}% (禁止新買進方案)")
 
         # 2. 單檔權重上限 (25%)
@@ -631,15 +690,10 @@ def generate_snapshot():
         for h in processed_holdings:
             if h["qty"] and h["current_price"]:
                 val = h["qty"] * h["current_price"]
-                w = round(val / denom * 100, 1)
-                h["weight_pct"] = w
+                w = val / denom * 100
+                h["weight_pct"] = round(w, 1)
 
-                # 單檔上限超標與算式
-                if w > max_single_stock:
-                    excess_val = val - (denom * (max_single_stock / 100.0))
-                    shares_to_sell = round(excess_val / h["current_price"]) if h["current_price"] > 0 else 0
-                    formula_str = f"({val:.0f} - {denom:.0f} × {max_single_stock/100:.2f}) ÷ {h['current_price']}"
-                    violations.append(f"單檔超標: {h['code']} 權重 {w}% > {max_single_stock}% (建議減碼 {shares_to_sell} 股，算式: {formula_str})")
+                h["combined_weight_pct"] = round(float(weights[h["code"]]), 2)
 
                 # 產業權重累加
                 sec = h.get("sector", "未分類")
@@ -652,19 +706,18 @@ def generate_snapshot():
         # 3. 單一產業上限 (40%)
         for sec, sec_w in sector_weights.items():
             sec_w_rnd = round(sec_w, 1)
-            if sec_w_rnd > max_single_sector:
+            if sec_w > max_single_sector:
                 violations.append(f"單一產業超標: {sec} 合計權重 {sec_w_rnd}% > {max_single_sector}% (限制同產業新買進方案)")
 
         # 4. SHORT 合計上限 (15%)
         short_total_rnd = round(short_total_weight, 1)
-        if short_total_rnd > max_short_total:
+        if short_total_weight > max_short_total:
             violations.append(f"SHORT 合計超標: 合計權重 {short_total_rnd}% > {max_short_total}% (禁止新增 SHORT)")
 
     else:
-        cash_status = "cash_unknown"
         for h in processed_holdings:
             h["weight_pct"] = None
-            h["data_flags"].append("weight_denominator_stock_only")
+            h["data_flags"].append("weight_unavailable")
             h["data_flags"] = sorted(list(set(h["data_flags"])))
         violations.append("單檔上限判定暫停 (因現金或持股資料不足)")
 
@@ -673,7 +726,7 @@ def generate_snapshot():
         "meta": {
             "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "portfolio_updated_at": pf_data.get("updated"),
-            "is_market_closed": True,
+            "is_market_closed": None,
             "market_regime": market_meta.get("regime"),
             "market_day_change_pct": market_meta.get("day_change_pct"),
             "extreme_move": market_extreme,

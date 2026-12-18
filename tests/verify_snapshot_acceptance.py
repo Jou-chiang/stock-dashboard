@@ -3,6 +3,7 @@ import json
 import csv
 import subprocess
 import os
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SNAPSHOT_PATH = os.path.join(BASE_DIR, "snapshot.json")
 ADJ_CSV_PATH = os.path.join(BASE_DIR, "history_data_adj.csv")
@@ -35,7 +36,7 @@ for h in snap1["holdings"]:
     assert h["pnl_pct"] is None
     assert h["weight_pct"] is None
     assert "cost_or_qty_missing" in h["data_flags"]
-    assert "weight_denominator_stock_only" in h["data_flags"]
+    assert "weight_unavailable" in h["data_flags"]
 print("  => PASS: 全體 6 檔持股 pnl_pct、weight_pct 皆為 null，正確標註 data_flags")
 
 # 2. 手算訊號比對（以 2330 為例）
@@ -73,14 +74,18 @@ meta = snap1["meta"]
 print(f"  * 市場狀態: {meta['market_regime']}")
 print(f"  * 加權指數收盤: {meta['taiex']['close']} | MA60: {meta['taiex']['ma60']}")
 print(f"  * 大盤日漲跌: {meta['market_day_change_pct']}% | extreme_move: {meta['extreme_move']}")
-assert meta["market_regime"] in ("多頭", "空頭", "盤整")
+if meta["market_regime"] == "unknown":
+    assert meta["market_day_change_pct"] is None and meta["extreme_move"] is None
+    assert meta["taiex"]["data_status"] == "insufficient_market_data"
+else:
+    assert meta["market_regime"] in ("多頭", "空頭", "盤整")
 print("  => PASS: 加權指數多空體系判定成功")
 
 # 4. 確定性與冪等性檢驗（Idempotence: 兩次執行結果完全一致）
 print("\n[CHECK 4] 確定性檢驗（Idempotence: 二度執行產出完全一致）：")
 # 重新執行一次 generate_snapshot.py
 cmd = ["python3", "generate_snapshot.py"]
-res = subprocess.run(cmd, cwd=BASE_DIR, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+res = subprocess.run(cmd, cwd=BASE_DIR, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 
 with open(SNAPSHOT_PATH, "r", encoding="utf-8") as f:
     snap2 = json.load(f)

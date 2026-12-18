@@ -5,9 +5,9 @@
  * 功能：
  * 1. 在 Google 試算表頂端建立【⚡ 理專戰情】選單。
  * 2. 盤中或盤後任何時候，點一下【🚀 立即更新快照至雲端硬碟】（或設定定時排程）。
- * 3. 自動讀取本試算表的 42 檔真實持股、股數、成本與屬性（CORE/SWING/SHORT）。
+ * 3. 自動讀取本試算表的持股、股數、成本與屬性（CORE/SWING/SHORT）。
  * 4. 結合線上均線技術指標與 D 板研報資料，產出符合理專 Agent 規格的 snapshot.json。
- * 5. 直接覆蓋存入您的 Google 雲端硬碟根目錄，Gem 隨時都能讀取最新部位為您健檢與分析！
+ * 5. 直接覆蓋存入您的 Google 雲端硬碟根目錄，Gem 是否取得該版本需另行確認。
  * ==============================================================================
  */
 
@@ -75,7 +75,7 @@ function generateSnapshotToDrive() {
   // 3. 逐列解析持股資料
   const now = new Date();
   const timeStr = Utilities.formatDate(now, 'Asia/Taipei', 'yyyy-MM-dd HH:mm:ss');
-  const dateStr = Utilities.formatDate(now, 'Asia/Taipei', 'yyyy-MM-dd');
+  let incomplete = false;
 
   let cash = null;
   let totalStockValue = 0;
@@ -88,14 +88,15 @@ function generateSnapshotToDrive() {
 
     // 現金列
     if (code.toUpperCase() === 'CASH') {
-      const cashVal = parseFloat(String(row[colIndex.qty] || row[colIndex.cost] || 0).replace(/,/g, ''));
-      if (!isNaN(cashVal)) cash = cashVal;
+      const cashVal = parseFloat(String(row[colIndex.qty] === '' ? row[colIndex.cost] : row[colIndex.qty]).replace(/,/g, ''));
+      if (Number.isFinite(cashVal) && cashVal>=0) cash = cashVal;
       continue;
     }
 
     const name = colIndex.name !== -1 ? String(row[colIndex.name] || '').trim().replace(/\*+$/, '') : code;
     const qty = colIndex.qty !== -1 ? parseFloat(String(row[colIndex.qty] || 0).replace(/,/g, '')) : 0;
-    if (isNaN(qty) || qty <= 0) continue; // 排除未持有標的
+    if (!Number.isFinite(qty) || qty < 0 || colIndex.qty<0 || row[colIndex.qty] === "") incomplete=true;
+    if (!(qty>0)) continue;
 
     const cost = colIndex.cost !== -1 ? parseFloat(String(row[colIndex.cost] || 0).replace(/,/g, '')) : null;
     let price = colIndex.price !== -1 ? parseFloat(String(row[colIndex.price] || 0).replace(/,/g, '')) : null;
@@ -103,15 +104,11 @@ function generateSnapshotToDrive() {
 
     // 若試算表未提供收盤價，嘗試從 poolMap 補齊
     const poolData = poolMap[code] || {};
-    if ((price === null || isNaN(price) || price === 0) && poolData.price) {
-      price = poolData.price;
-    }
-
-    // 操作屬性 (預設 CORE)
-    let type = colIndex.type !== -1 ? String(row[colIndex.type] || '').trim().toUpperCase() : 'CORE';
-    if (!['CORE', 'SWING', 'SHORT'].includes(type)) {
-      type = code.startsWith('00') ? 'CORE' : 'SWING';
-    }
+    const fromPool = !(price>0) && poolData.price>0;
+    if (fromPool) price = poolData.price;
+    const priceDate = fromPool && poolData.score_version===3 ? poolData.updated || null : null;
+    const strategy = String(row[colIndex.type] || '').trim().toUpperCase();
+    const type = ['CORE','SWING','SHORT'].includes(strategy) ? strategy : null;
 
     // 防守價位
     const stopLoss = colIndex.stopLoss !== -1 ? parseFloat(row[colIndex.stopLoss]) || null : null;
@@ -125,26 +122,24 @@ function generateSnapshotToDrive() {
     totalStockValue += mktVal;
 
     const pnlPct = (hasPrice && hasCost) ? parseFloat(((price - cost) / cost * 100).toFixed(2)) : null;
-    const dayChangePct = (hasPrice && ref && ref > 0) ? parseFloat(((price - ref) / ref * 100).toFixed(2)) : (poolData.chg_pct || 0.0);
+    const dayChangePct = fromPool ? poolData.chg_pct ?? null :
+      (hasPrice && ref>0 ? +((price/ref-1)*100).toFixed(2) : null);
+    if (!hasPrice) incomplete=true;
 
-    // 技術均線 (以線上 pool_scores 為準，若無則推算)
-    const ma5 = poolData.ma5 || (hasPrice ? price : null);
-    const ma20 = poolData.ma20 || (hasPrice ? price : null);
-    const ma60 = (poolData.criteria && poolData.criteria.s3 !== undefined) ? (poolData.ma20 * 0.97) : (hasPrice ? price : null);
-
-    const belowMa20 = (hasPrice && ma20) ? price < ma20 : false;
-    const belowMa60 = (hasPrice && ma60) ? price < ma60 : false;
-    const bias20Pct = (hasPrice && ma20) ? parseFloat(((price - ma20) / ma20 * 100).toFixed(1)) : 0.0;
-
-    // 訊號判定
-    const stopHit = (hasPrice && stopLoss) ? price <= stopLoss : false;
-    const invalidationHit = (hasPrice && invalidation) ? price <= invalidation : false;
-    const takeProfitHit = (hasPrice && takeProfit) ? price >= takeProfit : false;
-    const shortCostStopHit = (type === 'SHORT' && hasPrice && hasCost) ? price <= (cost * 0.92) : false;
+    // 只用同一份 B 快照判斷均線，不以執行日、現價或月線填補缺口。
+    const ma5 = poolData.ma5 ?? null;
+    const ma20 = poolData.ma20 ?? null;
+    const ma60 = poolData.metrics?.ma60 ?? null;
+    const belowMa20 = priceDate && ma20>0 ? price < ma20 : null;
+    const belowMa60 = priceDate && ma60>0 ? price < ma60 : null;
+    const bias20Pct = priceDate && ma20>0 ? +((price/ma20-1)*100).toFixed(1) : null;
+    const stopHit = hasPrice && stopLoss ? price < stopLoss : null;
+    const invalidationHit = hasPrice && invalidation ? price < invalidation : null;
+    const takeProfitHit = hasPrice && takeProfit ? price >= takeProfit : null;
+    const shortCostStopHit = type==='SHORT' && hasPrice && hasCost ? price < cost*0.92 : null;
 
     // 研報資訊
     const thesis = thesisMap[code] || null;
-    const bullCeiling = thesis?.price_targets?.bull_ceiling || null;
     const thesisStatus = thesis ? 'draft' : 'none';
 
     holdings.push({
@@ -162,57 +157,59 @@ function generateSnapshotToDrive() {
       stop_loss_price: stopLoss,
       invalidation_price: invalidation,
       take_profit_target: takeProfit,
-      partial_profit_taken: false,
-      ex_dividend_check: false,
-      price_levels_updated_at: dateStr,
+      partial_profit_taken: null,
+      ex_dividend_check: null,
+      price_levels_updated_at: null,
       price_basis: 'unadjusted',
-      price_date: dateStr,
+      price_date: priceDate,
       signals: {
         current_price: hasPrice ? price : null,
-        price_date: dateStr,
-        price_stale: false,
+        price_date: priceDate,
+        price_stale: null,
         price_basis: 'unadjusted',
         day_change_pct: dayChangePct,
-        extreme_move: Math.abs(dayChangePct) >= 7.0,
-        ex_dividend_check: false,
+        extreme_move: dayChangePct != null && dayChangePct <= -7 ? true : null,
+        ex_dividend_check: null,
         ma5: ma5,
         ma20: ma20,
         ma60: ma60,
         below_ma20: belowMa20,
         below_ma60: belowMa60,
         bias_20_pct: bias20Pct,
-        ma20_break_confirmed: false,
-        core_deep_drawdown: pnlPct !== null && pnlPct < -15.0,
+        ma20_break_confirmed: null,
+        core_deep_drawdown: null,
         trailing_stop: null,
-        trailing_stop_hit: false,
-        trailing_stop_status: 'not_applicable',
+        trailing_stop_hit: null,
+        trailing_stop_status: 'data_insufficient',
         stop_hit: stopHit,
         invalidation_hit: invalidationHit,
         take_profit_hit: takeProfitHit,
         short_cost_stop_hit: shortCostStopHit,
-        holding_days_over: false,
-        short_momentum: bias20Pct > 0 ? 'bullish' : 'neutral',
+        holding_days_over: null,
+        short_momentum: null,
         thesis_effective_status: thesisStatus,
-        thesis_has_open_event: false,
-        bull_ceiling: bullCeiling,
-        price_vs_bull_ceiling: (hasPrice && bullCeiling) ? (price - bullCeiling) : null,
-        chip_diagnosis: poolData.buy_days >= 3 ? 'institutional_accumulating' : 'normal',
-        inst_date: poolData.updated || dateStr,
-        inst_stale: false,
-        tdcc_date: dateStr,
-        tdcc_stale: false
+        thesis_has_open_event: null,
+        bull_ceiling: null,
+        price_vs_bull_ceiling: null,
+        chip_diagnosis: null,
+        inst_date: poolData.score_version===3 && poolData.buy_days!=null ? poolData.updated : null,
+        inst_stale: null,
+        tdcc_date: null,
+        tdcc_stale: null
       },
-      d_thesis: thesis,
+      d_thesis: {effective_status:thesisStatus},
       chips: {
-        trust_buy_days: poolData.buy_days || 0,
-        foreign_buy_days: poolData.foreign_buy_days || 0
+        trust_buy_days: poolData.buy_days ?? null,
+        foreign_buy_days: poolData.foreign_buy_days ?? null
       },
-      sector: poolData.sector || '一般'
+      sector: poolData.sector || null
     });
   }
 
   // 4. 計算資產權重與組合風險
-  const totalAssets = (cash !== null ? cash : 0) + totalStockValue;
+  const dates=new Set(holdings.map(h=>h.price_date));
+  const aligned=!incomplete && dates.size===1 && !dates.has(null);
+  const totalAssets = cash!==null && aligned ? cash+totalStockValue : null;
   if (totalAssets > 0) {
     holdings.forEach(h => {
       if (h.current_price && h.qty) {
@@ -227,25 +224,18 @@ function generateSnapshotToDrive() {
   const snapshot = {
     meta: {
       generated_at: timeStr,
-      portfolio_updated_at: dateStr,
-      is_market_closed: now.getHours() >= 14,
-      market_regime: '盤整',
-      market_day_change_pct: 0.0,
-      extreme_move: false,
-      taiex: {
-        regime: '盤整',
-        close: null,
-        ma60: null,
-        day_change_pct: 0.0,
-        date: dateStr,
-        data_status: 'ok'
-      }
+      portfolio_updated_at: null,
+      is_market_closed: null,
+      market_regime: 'unknown',
+      market_day_change_pct: null,
+      extreme_move: null,
+      taiex: {regime:'unknown',close:null,ma60:null,day_change_pct:null,date:null,data_status:'insufficient_market_data'}
     },
     portfolio_risk: {
       cash_status: cash !== null ? 'ok' : 'cash_unknown',
       cash_ratio_pct: cashRatioPct,
-      total_stock_value: Math.round(totalStockValue),
-      violations: []
+      total_stock_value: aligned ? Math.round(totalStockValue) : null,
+      violations: ['合併曝險與組合限制請由私人 M1 核對，未完成前暫停判定']
     },
     holdings: holdings
   };
@@ -267,8 +257,8 @@ function generateSnapshotToDrive() {
   const msg = `✅ 已成功產生最新快照至 Google 雲端硬碟！\n\n` +
               `• 產生時間：${timeStr}\n` +
               `• 納入持股：共 ${holdings.length} 檔\n` +
-              `• 股票總市值：約 $${Math.round(totalStockValue).toLocaleString()} 元\n\n` +
-              `👉 現在您可以直接在 Gemini 呼叫 Gem 進行持股健檢！`;
+              `• 股票總市值：約 $${aligned? Math.round(totalStockValue).toLocaleString()+' 元':'資料不足'}\n\n` +
+              `行情及風控需另行核對，未確認時效。`;
   
   SpreadsheetApp.getActiveSpreadsheet().toast(`快照更新完成！共 ${holdings.length} 檔持股`, '理專戰情中心', 6);
   SpreadsheetApp.getUi().alert(msg);
