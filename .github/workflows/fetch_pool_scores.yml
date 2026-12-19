@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '0 9 * * 1-5'  # 台灣時間 17:00（UTC+8，weekdays）
   workflow_dispatch:
+    inputs:
+      market_only:
+        description: 'Only validate and summarize existing public data'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,9 +31,11 @@ jobs:
           python-version: '3.10'
 
       - name: Install dependencies
+        if: ${{ !inputs.market_only }}
         run: pip install pandas requests
 
       - name: Run pool scores script
+        if: ${{ !inputs.market_only }}
         env:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
         run: |
@@ -35,11 +43,31 @@ jobs:
           python fetch_tdcc.py
           python export_sheets_csv.py
 
+      - name: Validate public market rows
+        id: market
+        continue-on-error: true
+        run: |
+          # Immutable public schema; ai_data_policy verifies its SHA-256 before parsing.
+          mkdir -p ai_data
+          curl -fsS --max-time 30 https://raw.githubusercontent.com/Jou-chiang/stock-dashboard/2e83d39c8bc367b7ecfb89bf0e4437c5a8c729a5/ai_data/6213.json -o ai_data/6213.json
+          python -c 'import os, export_ai_data as ai; ai.market_candidate(os.environ["GITHUB_SHA"])'
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -- pool_scores.json history_data.csv tdcc_data.json sheet_history.csv sheet_scores.csv sheet_theses.csv
-          git diff --staged --quiet || git commit -m "Update pool scores and sheets CSV"
-          git pull --rebase origin main
+          if [ "${{ inputs.market_only }}" != true ]; then
+            git add -- pool_scores.json history_data.csv tdcc_data.json sheet_history.csv sheet_scores.csv sheet_theses.csv
+          fi
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          if [ "${{ steps.market.outcome }}" = success ]; then
+            git add -- ABCD-148.txt
+          fi
+          git diff --staged --quiet || git commit -m "Update validated market data and 148-stock summary"
           git push origin main
+          if [ "${{ steps.market.outcome }}" != success ]; then
+            echo "::error::M1 market blocked, prior summary retained"
+            exit 1
+          fi
+          echo "::notice title=M1-148::M1-148 $GITHUB_RUN_ID $GITHUB_SHA $(git rev-parse HEAD) $(git show HEAD:ABCD-148.txt | sha256sum | cut -d' ' -f1)"
