@@ -1,117 +1,117 @@
 {
-  "updated": "2026-12-23 14:23",
+  "updated": "2026-12-24 06:54",
   "prices": [
     {
       "id": "2330",
-      "price": 2065.0,
+      "price": 2120.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2317",
-      "price": 219.5,
+      "price": 225.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2454",
-      "price": 3510.0,
+      "price": 3515.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2308",
-      "price": 990.0,
+      "price": 1035.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2382",
-      "price": 289.5,
+      "price": 296.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3711",
-      "price": 496.5,
+      "price": 508.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2891",
-      "price": 55.2,
+      "price": 56.4,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2881",
-      "price": 125.5,
+      "price": 124.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2882",
-      "price": 94.2,
+      "price": 95.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2303",
-      "price": 82.1,
+      "price": 82.3,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2357",
-      "price": 781.0,
+      "price": 785.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3037",
-      "price": 532.0,
+      "price": 561.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2368",
-      "price": 587.0,
+      "price": 612.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2449",
-      "price": 162.5,
+      "price": 162.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2344",
-      "price": 100.0,
+      "price": 98.1,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "7769",
-      "price": 2445.0,
+      "price": 2450.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2360",
-      "price": 870.0,
+      "price": 894.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3653",
-      "price": 4480.0,
+      "price": 4925.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2603",
-      "price": 256.5,
+      "price": 256.0,
       "reference": null,
       "is_realtime": true
     },
@@ -129,7 +129,7 @@
     },
     {
       "id": "2412",
-      "price": 169.5,
+      "price": 170.0,
       "reference": null,
       "is_realtime": true
     },
@@ -141,205 +141,205 @@
     },
     {
       "id": "2884",
-      "price": 37.0,
+      "price": 36.7,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3231",
-      "price": 143.5,
+      "price": 147.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6669",
-      "price": 1545.0,
+      "price": 1675.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2376",
-      "price": 236.5,
+      "price": 241.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2353",
-      "price": 28.7,
+      "price": 28.75,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2324",
-      "price": 25.95,
+      "price": 26.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "4938",
-      "price": 83.1,
+      "price": 83.8,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3034",
-      "price": 438.5,
+      "price": 437.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2379",
-      "price": 856.0,
+      "price": 830.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3665",
-      "price": 1145.0,
+      "price": 1150.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2615",
-      "price": 102.5,
+      "price": 103.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2912",
-      "price": 200.0,
+      "price": 201.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1513",
-      "price": 139.0,
+      "price": 139.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1519",
-      "price": 590.0,
+      "price": 611.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1503",
-      "price": 168.0,
+      "price": 172.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1605",
-      "price": 28.8,
+      "price": 29.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2618",
-      "price": 45.7,
+      "price": 45.6,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2610",
-      "price": 21.05,
+      "price": 20.95,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2409",
-      "price": 21.5,
+      "price": 21.2,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3481",
-      "price": 30.7,
+      "price": 30.4,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2313",
-      "price": 171.0,
+      "price": 178.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2383",
-      "price": 3090.0,
+      "price": 3250.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3017",
-      "price": 2115.0,
+      "price": 2325.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3324",
-      "price": 759.0,
+      "price": 795.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3443",
-      "price": 6030.0,
+      "price": 6445.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3661",
-      "price": 4200.0,
+      "price": 4125.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "5269",
-      "price": 1370.0,
+      "price": 1345.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6415",
-      "price": 322.5,
+      "price": 320.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "8046",
-      "price": 445.0,
+      "price": 459.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3533",
-      "price": 1775.0,
+      "price": 1770.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2395",
-      "price": 813.0,
+      "price": 807.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3008",
-      "price": 3845.0,
+      "price": 3870.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6446",
-      "price": 1445.0,
+      "price": 1440.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1795",
-      "price": 183.0,
+      "price": 183.5,
       "reference": null,
       "is_realtime": true
     },
@@ -351,25 +351,25 @@
     },
     {
       "id": "9910",
-      "price": 53.8,
+      "price": 54.3,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "9921",
-      "price": 94.7,
+      "price": 92.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2892",
-      "price": 32.65,
+      "price": 32.55,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2880",
-      "price": 35.45,
+      "price": 36.65,
       "reference": null,
       "is_realtime": true
     },
@@ -381,73 +381,73 @@
     },
     {
       "id": "2885",
-      "price": 57.6,
+      "price": 58.1,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2887",
-      "price": 31.45,
+      "price": 32.1,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2883",
-      "price": 28.05,
+      "price": 28.65,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2890",
-      "price": 31.95,
+      "price": 32.65,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "5871",
-      "price": 93.4,
+      "price": 94.1,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "5876",
-      "price": 49.95,
+      "price": 49.55,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2408",
-      "price": 276.5,
+      "price": 270.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2337",
-      "price": 59.5,
+      "price": 59.4,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2301",
-      "price": 201.0,
+      "price": 215.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2356",
-      "price": 39.8,
+      "price": 40.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2377",
-      "price": 128.5,
+      "price": 128.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3702",
-      "price": 87.5,
+      "price": 94.7,
       "reference": null,
       "is_realtime": true
     },
@@ -459,25 +459,25 @@
     },
     {
       "id": "4904",
-      "price": 102.0,
+      "price": 101.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2645",
-      "price": 178.0,
+      "price": 173.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2609",
-      "price": 60.2,
+      "price": 60.4,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1504",
-      "price": 59.3,
+      "price": 59.8,
       "reference": null,
       "is_realtime": true
     },
@@ -489,19 +489,19 @@
     },
     {
       "id": "2204",
-      "price": 46.8,
+      "price": 47.1,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2201",
-      "price": 23.8,
+      "price": 23.85,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1301",
-      "price": 58.2,
+      "price": 59.0,
       "reference": null,
       "is_realtime": true
     },
@@ -513,19 +513,19 @@
     },
     {
       "id": "1326",
-      "price": 59.4,
+      "price": 60.1,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6505",
-      "price": 75.0,
+      "price": 76.6,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1101",
-      "price": 23.45,
+      "price": 24.25,
       "reference": null,
       "is_realtime": true
     },
@@ -537,109 +537,109 @@
     },
     {
       "id": "2105",
-      "price": 27.7,
+      "price": 29.95,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2474",
-      "price": 190.0,
+      "price": 200.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3044",
-      "price": 476.5,
+      "price": 482.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3189",
-      "price": 354.5,
+      "price": 357.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6213",
-      "price": 392.0,
+      "price": 407.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6239",
-      "price": 186.5,
+      "price": 189.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6271",
-      "price": 204.5,
+      "price": 202.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "8299",
-      "price": 1560.0,
+      "price": 1610.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2481",
-      "price": 83.5,
+      "price": 83.7,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1717",
-      "price": 46.2,
+      "price": 46.8,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2352",
-      "price": 27.65,
+      "price": 27.25,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2354",
-      "price": 47.15,
+      "price": 47.3,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2355",
-      "price": 58.5,
+      "price": 58.6,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2362",
-      "price": 38.35,
+      "price": 38.55,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2371",
-      "price": 25.25,
+      "price": 25.45,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2375",
-      "price": 76.9,
+      "price": 76.6,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2492",
-      "price": 205.5,
+      "price": 211.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2498",
-      "price": 32.4,
+      "price": 32.85,
       "reference": null,
       "is_realtime": true
     },
@@ -651,31 +651,31 @@
     },
     {
       "id": "3019",
-      "price": 123.0,
+      "price": 124.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3035",
-      "price": 186.0,
+      "price": 185.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3130",
-      "price": 218.5,
+      "price": 219.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3706",
-      "price": 73.0,
+      "price": 75.1,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "4958",
-      "price": 260.5,
+      "price": 262.5,
       "reference": null,
       "is_realtime": true
     },
@@ -687,43 +687,43 @@
     },
     {
       "id": "5483",
-      "price": 143.5,
+      "price": 146.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6176",
-      "price": 76.5,
+      "price": 77.2,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6223",
-      "price": 2970.0,
+      "price": 2955.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6269",
-      "price": 51.4,
+      "price": 52.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "8069",
-      "price": 143.0,
+      "price": 145.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "8150",
-      "price": 59.0,
+      "price": 59.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "8996",
-      "price": 1135.0,
+      "price": 1215.0,
       "reference": null,
       "is_realtime": true
     },
@@ -735,91 +735,91 @@
     },
     {
       "id": "1304",
-      "price": 9.76,
+      "price": 9.71,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1305",
-      "price": 9.44,
+      "price": 9.45,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1308",
-      "price": 10.65,
+      "price": 10.75,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1309",
-      "price": 9.92,
+      "price": 9.9,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1710",
-      "price": 14.15,
+      "price": 14.25,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1711",
-      "price": 30.05,
+      "price": 29.95,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1722",
-      "price": 35.9,
+      "price": 36.05,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "1723",
-      "price": 69.4,
+      "price": 69.9,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2101",
-      "price": 24.9,
+      "price": 25.2,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2103",
-      "price": 20.0,
+      "price": 20.4,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2106",
-      "price": 13.25,
+      "price": 13.4,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2605",
-      "price": 31.95,
+      "price": 32.6,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2606",
-      "price": 66.5,
+      "price": 67.7,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2607",
-      "price": 56.0,
+      "price": 55.4,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2611",
-      "price": 13.55,
+      "price": 13.65,
       "reference": null,
       "is_realtime": true
     },
@@ -831,13 +831,13 @@
     },
     {
       "id": "2634",
-      "price": 56.9,
+      "price": 56.1,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2637",
-      "price": 87.6,
+      "price": 88.2,
       "reference": null,
       "is_realtime": true
     },
@@ -849,13 +849,13 @@
     },
     {
       "id": "2707",
-      "price": 163.0,
+      "price": 164.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2727",
-      "price": 221.5,
+      "price": 222.0,
       "reference": null,
       "is_realtime": true
     },
@@ -867,181 +867,181 @@
     },
     {
       "id": "2753",
-      "price": 169.5,
+      "price": 170.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3532",
-      "price": 181.0,
+      "price": 186.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3583",
-      "price": 338.0,
+      "price": 343.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3673",
-      "price": 53.9,
+      "price": 54.8,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "4147",
-      "price": 72.4,
+      "price": 73.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "4915",
-      "price": 45.55,
+      "price": 45.4,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "4961",
-      "price": 189.0,
+      "price": 182.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "5288",
-      "price": 184.0,
+      "price": 184.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6147",
-      "price": 128.5,
+      "price": 132.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6182",
-      "price": 56.0,
+      "price": 56.3,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6196",
-      "price": 285.5,
+      "price": 294.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6202",
-      "price": 42.15,
+      "price": 41.85,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6205",
-      "price": 56.9,
+      "price": 59.9,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6214",
-      "price": 235.0,
+      "price": 235.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6243",
-      "price": 29.5,
+      "price": 29.3,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6278",
-      "price": 161.0,
+      "price": 159.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6409",
-      "price": 808.0,
+      "price": 773.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6531",
-      "price": 422.0,
+      "price": 422.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6533",
-      "price": 237.0,
+      "price": 242.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6719",
-      "price": 177.5,
+      "price": 174.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6770",
-      "price": 47.25,
+      "price": 46.65,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "8016",
-      "price": 259.5,
+      "price": 256.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "8028",
-      "price": 127.5,
+      "price": 128.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "8081",
-      "price": 225.0,
-      "reference": null,
-      "is_realtime": true
-    },
-    {
-      "id": "8215",
-      "price": 20.2,
-      "reference": null,
-      "is_realtime": true
-    },
-    {
-      "id": "8454",
       "price": 222.5,
       "reference": null,
       "is_realtime": true
     },
     {
+      "id": "8215",
+      "price": 20.4,
+      "reference": null,
+      "is_realtime": true
+    },
+    {
+      "id": "8454",
+      "price": 218.5,
+      "reference": null,
+      "is_realtime": true
+    },
+    {
       "id": "9904",
-      "price": 23.95,
+      "price": 24.05,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "9917",
-      "price": 104.5,
+      "price": 105.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "9933",
-      "price": 59.0,
+      "price": 58.4,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "9945",
-      "price": 25.75,
+      "price": 26.25,
       "reference": null,
       "is_realtime": true
     },
@@ -1053,31 +1053,31 @@
     },
     {
       "id": "2323",
-      "price": 11.3,
+      "price": 10.85,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2327",
-      "price": 319.0,
+      "price": 323.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3023",
-      "price": 315.0,
+      "price": 309.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "4749",
-      "price": 623.0,
+      "price": 636.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "5388",
-      "price": 102.0,
+      "price": 109.5,
       "reference": null,
       "is_realtime": true
     },
@@ -1089,97 +1089,97 @@
     },
     {
       "id": "6285",
-      "price": 282.0,
+      "price": 278.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6412",
-      "price": 54.2,
+      "price": 54.1,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6414",
-      "price": 371.5,
+      "price": 365.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6443",
-      "price": 23.15,
+      "price": 23.2,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6508",
-      "price": 25.35,
+      "price": 25.25,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "8112",
-      "price": 78.1,
+      "price": 79.2,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "8464",
-      "price": 347.5,
+      "price": 356.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "8932",
-      "price": 27.1,
+      "price": 28.75,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2006",
-      "price": 89.5,
+      "price": 88.9,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2014",
-      "price": 12.65,
+      "price": 12.7,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2027",
-      "price": 46.9,
+      "price": 46.85,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2207",
-      "price": 564.0,
+      "price": 563.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2312",
-      "price": 24.2,
+      "price": 24.6,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2367",
-      "price": 35.65,
+      "price": 36.4,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2458",
-      "price": 107.5,
+      "price": 105.5,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "3036",
-      "price": 198.0,
+      "price": 214.5,
       "reference": null,
       "is_realtime": true
     },
@@ -1203,43 +1203,43 @@
     },
     {
       "id": "5904",
-      "price": 60.2,
+      "price": 60.3,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6206",
-      "price": 124.5,
+      "price": 123.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "9907",
-      "price": 12.75,
+      "price": 12.8,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "9939",
-      "price": 136.5,
+      "price": 138.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "2406",
-      "price": 24.4,
+      "price": 24.0,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6282",
-      "price": 32.75,
+      "price": 33.45,
       "reference": null,
       "is_realtime": true
     },
     {
       "id": "6274",
-      "price": 509.0,
+      "price": 520.0,
       "reference": null,
       "is_realtime": true
     },
