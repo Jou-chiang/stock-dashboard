@@ -14,6 +14,7 @@ import http.cookiejar
 from html import unescape
 import time
 import tempfile
+from collections import Counter
 from datetime import datetime
 from http.client import HTTPException
 from zoneinfo import ZoneInfo
@@ -44,7 +45,10 @@ def get_available_dates():
 
 def parse_week(html, code, day):
     """Do not assign a requested date or code to an unidentified response."""
-    text = unescape(re.sub(r'<[^>]+>', ' ', html))
+    # Flattening a dropdown gives "資料日期 <newest> ..." even for a historical query.
+    # Only the result can attest the date. Never use a menu option as evidence.
+    result = re.sub(r'<(select|script|style)\b[^>]*>.*?</\1\s*>', ' | ', html, flags=re.I | re.S)
+    text = unescape(re.sub(r'<[^>]+>', ' ', result))
     date = re.search(r'資料日期\s*[:：]?\s*(?:民國)?(20\d\d|1\d\d)[年/-]?(\d\d)[月/-]?(\d\d)(?!\d)', text)
     symbol = re.search(r'(?:證券|股票)代號\s*[:：]?\s*([0-9]{4}[A-Za-z0-9]*)', text)
     if not date:
@@ -58,7 +62,7 @@ def parse_week(html, code, day):
     rows = re.findall(
         r'<tr[^>]*>\s*<td[^>]*>\s*(\d+)\s*</td>\s*<td[^>]*>(?:(?!</td>).)*</td>\s*'
         r'<td[^>]*>\s*([\d,]+)\s*</td>\s*<td[^>]*>\s*([\d,]+)\s*</td>\s*'
-        r'<td[^>]*>\s*(\d+(?:\.\d+)?)\s*%?\s*</td>', html, re.I | re.S)
+        r'<td[^>]*>\s*(\d+(?:\.\d+)?)\s*%?\s*</td>', result, re.I | re.S)
     tiers = {}
     for level, people, shares, pct in rows:
         level = int(level)
@@ -131,10 +135,10 @@ def fetch_dates(code, dates, found, failures):
             failures[d] = str(exc)
 
 
-def fetch_stock_tdcc_history(code, dates, prior=()):
+def fetch_stock_tdcc_history(code, dates, prior=(), diagnostics=None):
     """Reuse only the same stock's exact dates in the current official window."""
     found = {r['date']: dict(r) for r in prior if r['date'] in dates}
-    failures = {}
+    failures = diagnostics if diagnostics is not None else {}
     # Do not request 29 old weeks for a symbol with no data at the latest date.
     batches = [dates] if prior else [dates[:1], dates[1:]]
     for batch in batches:
@@ -253,15 +257,26 @@ def fetch_tdcc():
     print(f"TDCC 最新 {target_dates[0]}，{len(target_codes)} 檔，補抓最近 {len(target_dates)} 週缺口")
     t0 = time.time()
     tdcc_map = {}
+    diagnostics = {code: {} for code in target_codes}
     with ThreadPoolExecutor(max_workers=4) as executor:
         futures = [executor.submit(fetch_stock_tdcc_history, code, target_dates,
-                                   previous["data"].get(code, {}).get("history", []))
+                                   previous["data"].get(code, {}).get("history", []), diagnostics[code])
                    for code in target_codes]
         for f in futures:
             code, history = f.result()
             if history:
                 tdcc_map[code] = {"latest": history[-1], "history": history}
 
+    # Only aggregate public dates and fixed failure categories in Actions annotations.
+    causes = Counter()
+    for failures in diagnostics.values():
+        for day, reason in failures.items():
+            if not re.fullmatch(r'[A-Za-z0-9一-龥 ]{1,32}', reason):
+                reason = '格式異常'
+            causes[day, reason] += 1
+    if causes:
+        detail = '；'.join(f'{day} {reason} {n}筆' for (day, reason), n in causes.most_common(8))
+        print(f"::notice title=TDCC::最新日期 {target_dates[0]}，未取得 {detail}")
     errors = list(window_errors(previous, tdcc_map, target_dates, target_codes))
     if errors:
         for error in errors:

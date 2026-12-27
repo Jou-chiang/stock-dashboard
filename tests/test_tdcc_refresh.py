@@ -44,6 +44,15 @@ class TestRefresh(unittest.TestCase):
             with self.subTest(invalid=invalid[:20]), self.assertRaises(ValueError):
                 tdcc.parse_week(invalid, '1000', DATES[0])
 
+    def test_menu_is_not_the_result_date(self):
+        menu = ('<label>資料日期：</label><select name="scaDate">\n'
+                '<option value="20250221">20250221</option>'
+                '<option value="20250214" selected>20250214</option></select>')
+        self.assertEqual(tdcc.parse_week(menu + table(DATES[1]), '1000', DATES[1]), week(DATES[1]))
+        for wrong in [table(DATES[1]), table(DATES[0]).replace('資料日期：20250221', '')]:
+            with self.assertRaises(ValueError):
+                tdcc.parse_week(menu + wrong, '1000', DATES[0])
+
     def test_reuse_exact_dates_and_retry_only_missing(self):
         prior = [week('20250131'), week(DATES[2], 1)]
         with patch.object(tdcc.urllib.request, 'build_opener') as build:
@@ -91,6 +100,7 @@ class TestRefresh(unittest.TestCase):
                     patch.object(tdcc, 'fetch_dates', side_effect=TimeoutError), redirect_stdout(report):
                 tdcc.fetch_tdcc()
             self.assertIn('::warning::TDCC', report.getvalue())
+            self.assertIn('20250221 TimeoutError 1筆', report.getvalue())
             self.assertIn('1000 缺週 20250221', report.getvalue())
             self.assertEqual(out.read_bytes(), initial)
             with patch.object(tdcc, 'OUTPUT_FILE', out), self.assertRaises(ValueError):
